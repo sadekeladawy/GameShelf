@@ -1,0 +1,105 @@
+<Window x:Class="GameShelf.App.Views.CollectionEditorDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Collection"
+        Width="460"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="DialogTitleText"
+                   Grid.Row="0"
+                   Text="New Collection"
+                   FontFamily="{StaticResource DisplayFontFamily}"
+                   FontSize="19"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,16" />
+
+        <!-- Name -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,16">
+            <TextBlock Text="Name"
+                       FontSize="12"
+                       FontWeight="Medium"
+                       Foreground="{DynamicResource TextMutedBrush}"
+                       Margin="0,0,0,8" />
+            <TextBox x:Name="NameTextBox"
+                     Style="{StaticResource ModernTextBoxStyle}"
+                     MaxLength="48"
+                     TextChanged="OnNameTextChanged" />
+            <TextBlock x:Name="NameErrorText"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource DangerBrush}"
+                       Margin="2,5,0,0"
+                       Visibility="Collapsed" />
+        </StackPanel>
+
+        <!-- Accent Color -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,16">
+            <TextBlock Text="Accent color"
+                       FontSize="12"
+                       FontWeight="Medium"
+                       Foreground="{DynamicResource TextMutedBrush}"
+                       Margin="0,0,0,8" />
+            <WrapPanel x:Name="ColorSwatchesPanel" />
+        </StackPanel>
+
+        <!-- Icon Picker (24 Built-in Fluent Icons) -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,16">
+            <TextBlock Text="Icon"
+                       FontSize="12"
+                       FontWeight="Medium"
+                       Foreground="{DynamicResource TextMutedBrush}"
+                       Margin="0,0,0,8" />
+            <Border Style="{StaticResource GlassSubCardStyle}" Padding="8">
+                <UniformGrid x:Name="IconsGrid" Columns="8" />
+            </Border>
+        </StackPanel>
+
+        <!-- Pin to Home Toggle -->
+        <StackPanel Grid.Row="4" Margin="0,0,0,20">
+            <CheckBox x:Name="PinToHomeCheckBox"
+                      Style="{StaticResource ToggleSwitchStyle}"
+                      Content="Pin to Home (show as a horizontal cover row)" />
+            <TextBlock x:Name="PinLimitNote"
+                       Text="Home already has 3 pinned collections. Unpin another collection first to pin this one."
+                       FontSize="11.5"
+                       Foreground="{DynamicResource TextMutedBrush}"
+                       TextWrapping="Wrap"
+                       Margin="50,4,0,0"
+                       Visibility="Collapsed" />
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancel"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    MinWidth="88"
+                    Margin="0,0,10,0"
+                    IsCancel="True"
+                    Click="OnCancelClick" />
+            <Button x:Name="SaveButton"
+                    Content="Create"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    MinWidth="96"
+                    IsDefault="True"
+                    Click="OnSaveClick" />
+        </StackPanel>
+    </Grid>
+</Window>

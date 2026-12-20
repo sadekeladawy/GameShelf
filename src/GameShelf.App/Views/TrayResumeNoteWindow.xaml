@@ -1,0 +1,77 @@
+<Window x:Class="GameShelf.App.Views.TrayResumeNoteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GameShelf Note"
+        Width="372"
+        SizeToContent="Height"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Topmost="True"
+        Background="Transparent"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{DynamicResource AppFontFamily}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0"
+                      CornerRadius="16"
+                      GlassFrameThickness="-1"
+                      ResizeBorderThickness="0"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Border CornerRadius="16"
+            Background="{DynamicResource GlassDrawerBackgroundBrush}"
+            BorderBrush="{DynamicResource GlassBorderStrongBrush}"
+            BorderThickness="1"
+            Padding="16,14">
+        <StackPanel>
+            <Grid Margin="0,0,0,6">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE70B;"
+                               FontFamily="{DynamicResource IconFontFamily}"
+                               FontSize="13"
+                               Foreground="{DynamicResource AccentBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,7,0" />
+                    <TextBlock x:Name="HeadlineText"
+                               Text="Where did you stop?"
+                               FontFamily="{DynamicResource DisplayFontFamily}"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="285" />
+                </StackPanel>
+                <Button HorizontalAlignment="Right"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Padding="4,2"
+                        ToolTip="Dismiss"
+                        Click="OnDismissClick">
+                    <TextBlock Text="&#xE711;" FontFamily="{DynamicResource IconFontFamily}" FontSize="10" />
+                </Button>
+            </Grid>
+
+            <TextBlock x:Name="SubText"
+                       Text="Leave a quick note before you forget — or skip to ignore."
+                       FontSize="12"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,0,0,12" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Skip"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Padding="12,6"
+                        Margin="0,0,8,0"
+                        Click="OnSkipClick" />
+                <Button Content="Add note"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Padding="14,6"
+                        Click="OnOpenNoteClick" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

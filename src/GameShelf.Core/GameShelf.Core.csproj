@@ -1,0 +1,279 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>GameShelf.Core</AssemblyName>
+    <RootNamespace>GameShelf.Core</RootNamespace>
+    <Version>2.5.0</Version>
+    <Company>GameShelf</Company>
+    <Product>GameShelf</Product>
+    <SecretsLocalPath Condition="'$(SecretsLocalPath)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\Secrets.local.json'))</SecretsLocalPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameShelf.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LiteDB" Version="5.0.21" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.15" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="SourceGear.sqlite3" Version="3.55.0" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
+    <PackageReference Include="System.Drawing.Common" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\crash_rules.json" />
+    <EmbeddedResource Include="Resources\session_length_table.json" />
+  </ItemGroup>
+
+  <!-- Build-time generation of obfuscated artwork & game-info secrets under obj/ (never committed to source) -->
+  <UsingTask TaskName="GenerateArtworkSecretsTask"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SecretsFilePath ParameterType="System.String" />
+      <OverrideArtworkMode ParameterType="System.String" />
+      <OverrideArtworkProxyUrl ParameterType="System.String" />
+      <OutputFilePath ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System" />
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs">
+        <![CDATA[
+        static string ExtractJsonString(string json, string propertyName)
+        {
+            if (string.IsNullOrWhiteSpace(json)) return string.Empty;
+            var pattern = "\"" + Regex.Escape(propertyName) + "\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"";
+            var match = Regex.Match(json, pattern, RegexOptions.IgnoreCase);
+            if (!match.Success) return string.Empty;
+            var raw = match.Groups[1].Value;
+            try
+            {
+                return Regex.Unescape(raw).Trim();
+            }
+            catch
+            {
+                return raw.Trim();
+            }
+        }
+
+        static string EscapeCSharpString(string value)
+        {
+            return (value ?? string.Empty)
+                .Replace("\\", "\\\\")
+                .Replace("\"", "\\\"")
+                .Replace("\r", string.Empty)
+                .Replace("\n", string.Empty);
+        }
+
+        static string FormatChunkArray(string base64, int chunkSize)
+        {
+            if (string.IsNullOrEmpty(base64)) return "System.Array.Empty<string>()";
+            var chunks = new List<string>();
+            for (int i = 0; i < base64.Length; i += chunkSize)
+            {
+                int len = Math.Min(chunkSize, base64.Length - i);
+                chunks.Add("\"" + EscapeCSharpString(base64.Substring(i, len)) + "\"");
+            }
+            return "new[] { " + string.Join(", ", chunks) + " }";
+        }
+
+        static bool IsPlaceholder(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value)) return true;
+            return string.Equals(value, "PASTE_KEY_HERE", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(value, "PASTE_ID_HERE", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(value, "PASTE_SECRET_HERE", StringComparison.OrdinalIgnoreCase);
+        }
+
+        static (string PayloadExpr, string SaltExpr) ObfuscateSecret(string plainValue)
+        {
+            byte[] plainBytes = Encoding.UTF8.GetBytes(plainValue);
+            byte[] saltBytes = new byte[32];
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(saltBytes);
+            }
+
+            byte[] obfuscated = new byte[plainBytes.Length];
+            for (int i = 0; i < plainBytes.Length; i++)
+            {
+                obfuscated[i] = (byte)(plainBytes[i] ^ saltBytes[i % saltBytes.Length] ^ (byte)((i * 31 + 17) & 0xFF));
+            }
+
+            return (FormatChunkArray(Convert.ToBase64String(obfuscated), 6), FormatChunkArray(Convert.ToBase64String(saltBytes), 6));
+        }
+
+        string json = string.Empty;
+        if (!string.IsNullOrWhiteSpace(SecretsFilePath) && File.Exists(SecretsFilePath))
+        {
+            try { json = File.ReadAllText(SecretsFilePath, Encoding.UTF8); } catch { json = string.Empty; }
+        }
+
+        string rawKey = ExtractJsonString(json, "SteamGridDbKey");
+        string rawIgdbId = ExtractJsonString(json, "IgdbClientId");
+        string rawIgdbSecret = ExtractJsonString(json, "IgdbClientSecret");
+        string rawDiscordId = ExtractJsonString(json, "DiscordClientId");
+        string rawMode = !string.IsNullOrWhiteSpace(OverrideArtworkMode)
+            ? OverrideArtworkMode.Trim()
+            : ExtractJsonString(json, "ArtworkMode");
+        string rawProxyUrl = !string.IsNullOrWhiteSpace(OverrideArtworkProxyUrl)
+            ? OverrideArtworkProxyUrl.Trim()
+            : ExtractJsonString(json, "ArtworkProxyUrl");
+
+        string mode = string.Equals(rawMode, "Proxy", StringComparison.OrdinalIgnoreCase)
+            ? "Proxy"
+            : "Direct";
+
+        // In Proxy mode, never embed any API keys/secrets in the client binary.
+        bool isDirect = string.Equals(mode, "Direct", StringComparison.Ordinal);
+        bool shouldEmbedKey = isDirect && !IsPlaceholder(rawKey);
+        bool shouldEmbedIgdb = isDirect && !IsPlaceholder(rawIgdbId) && !IsPlaceholder(rawIgdbSecret);
+
+        string keyChunksExpr = "System.Array.Empty<string>()";
+        string saltChunksExpr = "System.Array.Empty<string>()";
+        if (shouldEmbedKey)
+        {
+            var obf = ObfuscateSecret(rawKey);
+            keyChunksExpr = obf.PayloadExpr;
+            saltChunksExpr = obf.SaltExpr;
+        }
+
+        string igdbIdChunksExpr = "System.Array.Empty<string>()";
+        string igdbIdSaltExpr = "System.Array.Empty<string>()";
+        string igdbSecretChunksExpr = "System.Array.Empty<string>()";
+        string igdbSecretSaltExpr = "System.Array.Empty<string>()";
+        if (shouldEmbedIgdb)
+        {
+            var obfId = ObfuscateSecret(rawIgdbId);
+            igdbIdChunksExpr = obfId.PayloadExpr;
+            igdbIdSaltExpr = obfId.SaltExpr;
+            var obfSec = ObfuscateSecret(rawIgdbSecret);
+            igdbSecretChunksExpr = obfSec.PayloadExpr;
+            igdbSecretSaltExpr = obfSec.SaltExpr;
+        }
+
+        string discordIdChunksExpr = "System.Array.Empty<string>()";
+        string discordIdSaltExpr = "System.Array.Empty<string>()";
+        if (!IsPlaceholder(rawDiscordId))
+        {
+            var obfDisc = ObfuscateSecret(rawDiscordId);
+            discordIdChunksExpr = obfDisc.PayloadExpr;
+            discordIdSaltExpr = obfDisc.SaltExpr;
+        }
+
+        string proxyChunksExpr = "System.Array.Empty<string>()";
+        if (!string.IsNullOrWhiteSpace(rawProxyUrl))
+        {
+            string normalizedProxy = rawProxyUrl.Trim().TrimEnd('/');
+            proxyChunksExpr = FormatChunkArray(Convert.ToBase64String(Encoding.UTF8.GetBytes(normalizedProxy)), 8);
+        }
+
+        var sb = new StringBuilder();
+        sb.AppendLine("// <auto-generated />");
+        sb.AppendLine("// Generated at build time into obj/ from Secrets.local.json.");
+        sb.AppendLine("// NOTE: XOR + per-build random salt + Base64 chunking is obfuscation to prevent casual");
+        sb.AppendLine("// plain-string extraction from the compiled EXE, NOT cryptographic security.");
+        sb.AppendLine("// For public builds where no key may reside on client devices, use ArtworkMode=\"Proxy\".");
+        sb.AppendLine("#nullable enable");
+        sb.AppendLine("using System;");
+        sb.AppendLine("using System.Text;");
+        sb.AppendLine();
+        sb.AppendLine("namespace GameShelf.Core.Services;");
+        sb.AppendLine();
+        sb.AppendLine("internal static class ArtworkSecrets");
+        sb.AppendLine("{");
+        sb.AppendLine("    internal const string ArtworkMode = \"" + EscapeCSharpString(mode) + "\";");
+        sb.AppendLine("    private static readonly string[] KeyChunks = " + keyChunksExpr + ";");
+        sb.AppendLine("    private static readonly string[] SaltChunks = " + saltChunksExpr + ";");
+        sb.AppendLine("    private static readonly string[] IgdbIdChunks = " + igdbIdChunksExpr + ";");
+        sb.AppendLine("    private static readonly string[] IgdbIdSaltChunks = " + igdbIdSaltExpr + ";");
+        sb.AppendLine("    private static readonly string[] IgdbSecretChunks = " + igdbSecretChunksExpr + ";");
+        sb.AppendLine("    private static readonly string[] IgdbSecretSaltChunks = " + igdbSecretSaltExpr + ";");
+        sb.AppendLine("    private static readonly string[] DiscordIdChunks = " + discordIdChunksExpr + ";");
+        sb.AppendLine("    private static readonly string[] DiscordIdSaltChunks = " + discordIdSaltExpr + ";");
+        sb.AppendLine("    private static readonly string[] ProxyUrlChunks = " + proxyChunksExpr + ";");
+        sb.AppendLine();
+        sb.AppendLine("    internal static bool HasEmbeddedKey => KeyChunks.Length > 0 && SaltChunks.Length > 0;");
+        sb.AppendLine("    internal static bool HasEmbeddedIgdbCredentials => IgdbIdChunks.Length > 0 && IgdbIdSaltChunks.Length > 0 && IgdbSecretChunks.Length > 0 && IgdbSecretSaltChunks.Length > 0;");
+        sb.AppendLine();
+        sb.AppendLine("    private static string? DecodeSecret(string[] payloadChunks, string[] saltChunks)");
+        sb.AppendLine("    {");
+        sb.AppendLine("        if (payloadChunks.Length == 0 || saltChunks.Length == 0) return null;");
+        sb.AppendLine("        try");
+        sb.AppendLine("        {");
+        sb.AppendLine("            byte[] payload = Convert.FromBase64String(string.Concat(payloadChunks));");
+        sb.AppendLine("            byte[] salt = Convert.FromBase64String(string.Concat(saltChunks));");
+        sb.AppendLine("            if (payload.Length == 0 || salt.Length == 0) return null;");
+        sb.AppendLine("            byte[] decoded = new byte[payload.Length];");
+        sb.AppendLine("            for (int i = 0; i < payload.Length; i++)");
+        sb.AppendLine("            {");
+        sb.AppendLine("                decoded[i] = (byte)(payload[i] ^ salt[i % salt.Length] ^ (byte)((i * 31 + 17) & 0xFF));");
+        sb.AppendLine("            }");
+        sb.AppendLine("            string value = Encoding.UTF8.GetString(decoded).Trim();");
+        sb.AppendLine("            if (string.IsNullOrWhiteSpace(value) || string.Equals(value, \"PASTE_KEY_HERE\", StringComparison.OrdinalIgnoreCase) || string.Equals(value, \"PASTE_ID_HERE\", StringComparison.OrdinalIgnoreCase) || string.Equals(value, \"PASTE_SECRET_HERE\", StringComparison.OrdinalIgnoreCase))");
+        sb.AppendLine("            {");
+        sb.AppendLine("                return null;");
+        sb.AppendLine("            }");
+        sb.AppendLine("            return value;");
+        sb.AppendLine("        }");
+        sb.AppendLine("        catch");
+        sb.AppendLine("        {");
+        sb.AppendLine("            return null;");
+        sb.AppendLine("        }");
+        sb.AppendLine("    }");
+        sb.AppendLine();
+        sb.AppendLine("    internal static string? GetEmbeddedSteamGridDbKey() => DecodeSecret(KeyChunks, SaltChunks);");
+        sb.AppendLine("    internal static string? GetEmbeddedIgdbClientId() => DecodeSecret(IgdbIdChunks, IgdbIdSaltChunks);");
+        sb.AppendLine("    internal static string? GetEmbeddedIgdbClientSecret() => DecodeSecret(IgdbSecretChunks, IgdbSecretSaltChunks);");
+        sb.AppendLine("    internal static string? GetEmbeddedDiscordClientId() => DecodeSecret(DiscordIdChunks, DiscordIdSaltChunks);");
+        sb.AppendLine();
+        sb.AppendLine("    internal static string? GetProxyBaseUrl()");
+        sb.AppendLine("    {");
+        sb.AppendLine("        if (ProxyUrlChunks.Length == 0) return null;");
+        sb.AppendLine("        try");
+        sb.AppendLine("        {");
+        sb.AppendLine("            string url = Encoding.UTF8.GetString(Convert.FromBase64String(string.Concat(ProxyUrlChunks))).Trim().TrimEnd('/');");
+        sb.AppendLine("            return string.IsNullOrWhiteSpace(url) ? null : url;");
+        sb.AppendLine("        }");
+        sb.AppendLine("        catch");
+        sb.AppendLine("        {");
+        sb.AppendLine("            return null;");
+        sb.AppendLine("        }");
+        sb.AppendLine("    }");
+        sb.AppendLine("}");
+
+        string dir = Path.GetDirectoryName(OutputFilePath);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        File.WriteAllText(OutputFilePath, sb.ToString(), new UTF8Encoding(false));
+        ]]>
+      </Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="GenerateArtworkSecrets" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <_GeneratedArtworkSecretsFile>$(IntermediateOutputPath)ArtworkSecrets.g.cs</_GeneratedArtworkSecretsFile>
+    </PropertyGroup>
+    <GenerateArtworkSecretsTask
+      SecretsFilePath="$(SecretsLocalPath)"
+      OverrideArtworkMode="$(ArtworkMode)"
+      OverrideArtworkProxyUrl="$(ArtworkProxyUrl)"
+      OutputFilePath="$(_GeneratedArtworkSecretsFile)" />
+    <ItemGroup>
+      <Compile Remove="$(_GeneratedArtworkSecretsFile)" />
+      <Compile Include="$(_GeneratedArtworkSecretsFile)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,53 @@
+# Local secrets (never commit!)
+Secrets.local.json
+**/Secrets.local.json
+.dev.vars
+**/.dev.vars
+
+# Build outputs
+bin/
+obj/
+publish/
+dist/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Node / Wrangler (tools/artwork-proxy)
+node_modules/
+.wrangler/
+
+
+# Local credentials, signing material and development settings
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+.gh-session/
+.nuget/
+*.pubxml.user
+
+# Test and local library data
+TestResults/
+captures/
+*.trx
+*.binlog
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.gshelf
+save_vault/
+pending-restore.json
+
+# Publish the Windows build through GitHub Releases
+*.zip
+*.dmp
+*.tmp

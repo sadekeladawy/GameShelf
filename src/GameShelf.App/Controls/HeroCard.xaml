@@ -1,0 +1,484 @@
+<UserControl x:Class="GameShelf.App.Controls.HeroCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameShelf.App.Controls"
+             Focusable="False"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <StackPanel Visibility="{Binding HasHeroGame, Converter={StaticResource BoolToVisibility}}">
+        <!-- Main Glass Hero Card: SINGLE uniform 1px border (CornerRadius 20), inner Grid clipped to Radius 19 -->
+        <Border x:Name="HeroCardBorder"
+                CornerRadius="{DynamicResource HeroCornerRadius}"
+                Background="{DynamicResource GlassSurfaceBrush}"
+                BorderBrush="{DynamicResource GlassBorderBrush}"
+                BorderThickness="1"
+                SnapsToDevicePixels="True"
+                UseLayoutRounding="True">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="HeroEntranceTransform" Y="0" />
+            </Border.RenderTransform>
+
+            <Grid DataContext="{Binding HeroGame}"
+                  Height="276"
+                  controls:RoundedClip.Radius="15">
+                <!-- Soft Background Artwork Layer (fades in gently via LazyImage, no BlurEffect) -->
+                <Image controls:LazyImage.SourcePath="{Binding HeroBackdropPath}"
+                       controls:LazyImage.Revision="{Binding CoverRevision}"
+                       controls:LazyImage.DecodeWidth="960"
+                       controls:LazyImage.EnforceNativeCap="False"
+                       Stretch="UniformToFill"
+                       Opacity="0.30"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       IsHitTestVisible="False"
+                       Visibility="{Binding HasHeroBackdrop, Converter={StaticResource BoolToVisibility}}" />
+
+                <!-- Calm Translucent Readability Scrim (single uniform rectangle inside RoundedClip) -->
+                <Rectangle Fill="{DynamicResource HeroArtScrimBrush}"
+                           IsHitTestVisible="False" />
+
+                <!-- Hero Foreground Content (equal 24px padding on all four sides, optical alignment with artwork) -->
+                <Grid Margin="24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Crisp 2:3 Cover Thumbnail (single 1px border, CornerRadius 12, inner clip 11) -->
+                    <Border Grid.Column="0"
+                            Width="128"
+                            Height="192"
+                            VerticalAlignment="Center"
+                            CornerRadius="{DynamicResource CardCornerRadius}"
+                            Background="{DynamicResource CoverPlaceholderBrush}"
+                            BorderBrush="{DynamicResource GlassBorderStrongBrush}"
+                            BorderThickness="1"
+                            Cursor="Hand"
+                            MouseLeftButtonDown="OnHeroCardClick"
+                            SnapsToDevicePixels="True"
+                            UseLayoutRounding="True">
+                        <Grid controls:RoundedClip.Radius="11">
+                            <Image controls:LazyImage.SourcePath="{Binding CoverImagePath}"
+                                   controls:LazyImage.Revision="{Binding CoverRevision}"
+                                   controls:LazyImage.DecodeWidth="192"
+                                   Stretch="UniformToFill"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   SnapsToDevicePixels="True"
+                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                   Visibility="{Binding HasCover, Converter={StaticResource BoolToVisibility}}" />
+
+                            <TextBlock Text="{Binding Monogram}"
+                                       FontFamily="{DynamicResource DisplayFontFamily}"
+                                       FontSize="32"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextMutedBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Visibility="{Binding ShowMonogramFallback, Converter={StaticResource BoolToVisibility}}" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Title (clamped to 2 lines with ellipsis), Resume Note, Metadata & Equal-Height Action Row -->
+                    <Grid Grid.Column="2" VerticalAlignment="Center">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- Eyebrow Label + Optional Subtle Welcome Back Chip -->
+                        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,4" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding DataContext.HeroEyebrowText, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                       FontFamily="{DynamicResource AppFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSecondary}"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       VerticalAlignment="Center" />
+                            <Border Margin="10,0,0,0"
+                                    Padding="7,1"
+                                    CornerRadius="7"
+                                    Background="{DynamicResource AccentSubtleBrush}"
+                                    BorderBrush="{DynamicResource AccentBorderBrush}"
+                                    BorderThickness="1"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding HasWelcomeBack, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{Binding WelcomeBackHeadline}"
+                                           FontSize="10.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource AccentBrush}" />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Hero Game Title (clamped cleanly to max 2 lines with ellipsis) -->
+                        <TextBlock Grid.Row="1"
+                                   Text="{Binding Title}"
+                                   FontFamily="{DynamicResource DisplayFontFamily}"
+                                   FontSize="{DynamicResource FontSizeTitle}"
+                                   FontWeight="SemiBold"
+                                   LineHeight="34"
+                                   MaxHeight="70"
+                                   TextWrapping="Wrap"
+                                   TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   Margin="0,0,0,8" />
+
+                        <!-- Quiet Quoted Resume Note + Optional Expandable Screenshot Thumbnail -->
+                        <Border Grid.Row="2"
+                                Margin="0,0,0,12"
+                                Padding="12,8"
+                                CornerRadius="8"
+                                Background="{DynamicResource GlassSurfaceStrongBrush}"
+                                BorderBrush="{DynamicResource GlassBorderBrush}"
+                                BorderThickness="1"
+                                HorizontalAlignment="Left"
+                                MaxWidth="620"
+                                Visibility="{Binding DataContext.ShowHeroPinnedNote, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="2"
+                                        Height="20"
+                                        CornerRadius="1"
+                                        Background="{DynamicResource AccentBrush}"
+                                        Margin="0,0,12,0"
+                                        VerticalAlignment="Center" />
+
+                                <Border Width="48"
+                                        Height="28"
+                                        CornerRadius="6"
+                                        Margin="0,0,12,0"
+                                        Cursor="Hand"
+                                        Background="{DynamicResource CoverPlaceholderBrush}"
+                                        BorderBrush="{DynamicResource GlassBorderBrush}"
+                                        BorderThickness="1"
+                                        ToolTip="View screenshot in details"
+                                        MouseLeftButtonDown="OnHeroNoteScreenshotClick"
+                                        Visibility="{Binding HasLatestNoteScreenshot, Converter={StaticResource BoolToVisibility}}">
+                                    <Grid controls:RoundedClip.Radius="5">
+                                        <Image controls:LazyImage.SourcePath="{Binding LatestNoteScreenshotPath}"
+                                               controls:LazyImage.DecodeWidth="96"
+                                               Stretch="UniformToFill"
+                                               RenderOptions.BitmapScalingMode="HighQuality" />
+                                    </Grid>
+                                </Border>
+
+                                <Button Style="{StaticResource GhostButtonStyle}" Padding="0" Click="ReadNote" ToolTip="{Binding LatestNoteTooltip}" AutomationProperties.Name="Open journal">
+                                <Grid MaxWidth="496" VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding LatestNoteHeroQuote, Mode=OneWay}" TextWrapping="Wrap" MaxHeight="34"
+                                               FontSize="{DynamicResource FontSizeSecondary}"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               TextTrimming="CharacterEllipsis"
+                                               VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1"
+                                               FontFamily="{DynamicResource MonoFontFamily}"
+                                               FontSize="{DynamicResource FontSizeCaption}"
+                                               Typography.NumeralAlignment="Tabular"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               Margin="8,0,0,0"
+                                               VerticalAlignment="Center">
+                                        <Run Text="·  " />
+                                        <Run Text="{Binding LatestNoteRelativeAge, Mode=OneWay}" />
+                                    </TextBlock>
+                                </Grid>
+                                </Button>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Metadata Row (Source chip hidden by default unless ShowGameSourceLabels is ON) -->
+                        <WrapPanel Grid.Row="3" Margin="0,0,0,16" VerticalAlignment="Center">
+                            <Border Background="{DynamicResource GlassSurfaceStrongBrush}"
+                                    BorderBrush="{DynamicResource GlassBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="8,4"
+                                    Margin="0,0,12,0"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding ShowSourceLabel, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{Binding PlatformLabel}"
+                                           FontSize="{DynamicResource FontSizeSecondary}"
+                                           FontWeight="Medium"
+                                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <TextBlock Text="&#xE823;"
+                                           FontFamily="{DynamicResource IconFontFamily}"
+                                           FontSize="{DynamicResource IconSizeInline}"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           VerticalAlignment="Center"
+                                           Margin="0,1,6,0" />
+                                <TextBlock Text="{Binding PlaytimeText}"
+                                           FontFamily="{DynamicResource MonoFontFamily}"
+                                           FontSize="{DynamicResource FontSizeSecondary}"
+                                           Typography.NumeralAlignment="Tabular"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Center"
+                                        Margin="0,0,12,0"
+                                        Visibility="{Binding HasPlayHistory, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="·"
+                                           FontSize="{DynamicResource FontSizeSecondary}"
+                                           Foreground="{DynamicResource TextMutedBrush}"
+                                           Margin="0,0,12,0"
+                                           VerticalAlignment="Center" />
+                                <TextBlock FontSize="{DynamicResource FontSizeSecondary}" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center">
+                                    <Run Text="Last played " Foreground="{DynamicResource TextMutedBrush}" />
+                                    <Run Text="{Binding LastPlayedText, Mode=OneWay}" />
+                                </TextBlock>
+                            </StackPanel>
+
+                            <Button Content="{Binding BackupLabel}" Visibility="{Binding SaveFolderPath, Converter={StaticResource NonEmptyToVisibility}}" Style="{StaticResource GhostButtonStyle}" Padding="4,1" FontSize="11" Click="OpenVault"/>
+                            <Border Background="{DynamicResource RunningSubtleBrush}"
+                                    CornerRadius="8"
+                                    Padding="8,4"
+                                    VerticalAlignment="Center"
+                                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="Running"
+                                           FontSize="{DynamicResource FontSizeCaption}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource RunningBrush}" />
+                            </Border>
+                        </WrapPanel>
+
+                        <!-- Action Row: Play, Details, and Heart ALL exact 40px height -->
+                        <StackPanel Grid.Row="4" Orientation="Vertical" VerticalAlignment="Center">
+                            <!-- Subtle Story Progress Bar (shown ONLY when Playing Now + Time-to-Beat available) -->
+                            <StackPanel Margin="0,0,0,10"
+                                        MaxWidth="360"
+                                        HorizontalAlignment="Left"
+                                        Visibility="{Binding ShowHeroStoryProgress, Converter={StaticResource BoolToVisibility}}">
+                                <TextBlock Text="{Binding StoryProgressText}"
+                                           FontSize="{DynamicResource FontSizeCaption}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,0,0,4" />
+                                <Grid Height="4" Width="280" HorizontalAlignment="Left">
+                                    <Border Background="{DynamicResource GlassBorderStrongBrush}" CornerRadius="2" />
+                                    <Border Background="{DynamicResource AccentBrush}" CornerRadius="2" RenderTransformOrigin="0,0.5">
+                                        <Border.RenderTransform>
+                                            <ScaleTransform ScaleX="{Binding StoryProgressFraction}" ScaleY="1" />
+                                        </Border.RenderTransform>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="HeroPlayButton"
+                                    Style="{StaticResource PlayButtonStyle}"
+                                    Height="40"
+                                    MinWidth="136"
+                                    RenderTransformOrigin="0.5,0.5"
+                                    PreviewMouseLeftButtonDown="OnHeroPlayMouseDown"
+                                    PreviewMouseLeftButtonUp="OnHeroPlayMouseUp"
+                                    MouseLeave="OnHeroPlayMouseLeave"
+                                    IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBool}}"
+                                    Command="{Binding DataContext.PlayHeroGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}">
+                                <Button.RenderTransform>
+                                    <ScaleTransform x:Name="HeroPlayScale" ScaleX="1" ScaleY="1" />
+                                </Button.RenderTransform>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE768;"
+                                               FontFamily="{DynamicResource IconFontFamily}"
+                                               FontSize="{DynamicResource IconSizeInline}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,1,8,0" />
+                                    <TextBlock Text="{Binding PlayButtonText}"
+                                               FontSize="{DynamicResource FontSizeBody}"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Height="40"
+                                    Margin="12,0,0,0"
+                                    Padding="16,0"
+                                    Content="Details"
+                                    Command="{Binding DataContext.SelectGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}" />
+
+                            <Button Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="8,0,0,0"
+                                    Width="40"
+                                    Height="40"
+                                    Padding="0"
+                                    ToolTip="Toggle favorite"
+                                    AutomationProperties.Name="Toggle favorite"
+                                    Click="OnHeroFavoriteClick"
+                                    Command="{Binding DataContext.ToggleFavoriteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}">
+                                <TextBlock x:Name="HeroHeartGlyph"
+                                           FontFamily="{DynamicResource IconFontFamily}"
+                                           FontSize="{DynamicResource IconSizeButton}"
+                                           Margin="0,1,0,0"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           RenderTransformOrigin="0.5,0.5">
+                                    <TextBlock.RenderTransform>
+                                        <ScaleTransform x:Name="HeroHeartScale" ScaleX="1" ScaleY="1" />
+                                    </TextBlock.RenderTransform>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="&#xEB51;" />
+                                            <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                    <Setter Property="Text" Value="&#xEB52;" />
+                                                    <Setter Property="Foreground" Value="{DynamicResource FavoriteRoseBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Compact "Resume" Row: pixel-aligned left & right with Hero Card via EqualColumnsPanel (12px gap) -->
+        <StackPanel x:Name="ResumeSectionHost"
+                    Margin="0,16,0,0"
+                    Visibility="{Binding HasResumeGames, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel.RenderTransform>
+                <TranslateTransform x:Name="ResumeEntranceTransform" Y="0" />
+            </StackPanel.RenderTransform>
+
+            <TextBlock Text="Resume"
+                       FontFamily="{DynamicResource AppFontFamily}"
+                       FontSize="{DynamicResource FontSizeSecondary}"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextMutedBrush}"
+                       Margin="0,0,0,8" />
+
+            <ItemsControl ItemsSource="{Binding ResumeGames}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <controls:EqualColumnsPanel Spacing="12" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="{DynamicResource CardCornerRadius}"
+                                Background="{DynamicResource GlassSurfaceBrush}"
+                                BorderBrush="{DynamicResource GlassBorderBrush}"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                MouseLeftButtonDown="OnResumeItemClick"
+                                SnapsToDevicePixels="True"
+                                UseLayoutRounding="True">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{DynamicResource GlassSurfaceHoverBrush}" />
+                                            <Setter Property="BorderBrush" Value="{DynamicResource GlassBorderHoverBrush}" />
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Grid controls:RoundedClip.Radius="11">
+                                <Grid Margin="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0"
+                                            Width="40"
+                                            Height="56"
+                                            CornerRadius="8"
+                                            Background="{DynamicResource CoverPlaceholderBrush}"
+                                            BorderBrush="{DynamicResource GlassBorderBrush}"
+                                            BorderThickness="1"
+                                            SnapsToDevicePixels="True">
+                                        <Grid controls:RoundedClip.Radius="7">
+                                            <Image controls:LazyImage.SourcePath="{Binding CoverImagePath}"
+                                                   controls:LazyImage.Revision="{Binding CoverRevision}"
+                                                   controls:LazyImage.DecodeWidth="64"
+                                                   Stretch="UniformToFill"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   RenderOptions.BitmapScalingMode="HighQuality"
+                                                   Visibility="{Binding HasCover, Converter={StaticResource BoolToVisibility}}" />
+                                            <TextBlock Text="{Binding Monogram}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextMutedBrush}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center"
+                                                       Visibility="{Binding ShowMonogramFallback, Converter={StaticResource BoolToVisibility}}" />
+                                        </Grid>
+                                    </Border>
+
+                                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="{DynamicResource FontSizeBody}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding LastPlayedText}"
+                                                   FontSize="{DynamicResource FontSizeSecondary}"
+                                                   Foreground="{DynamicResource TextMutedBrush}"
+                                                   Margin="0,2,0,0" />
+                                    </StackPanel>
+
+                                    <Button Grid.Column="3"
+                                            Width="32"
+                                            Height="32"
+                                            Margin="8,0,0,0"
+                                            Cursor="Hand"
+                                            FocusVisualStyle="{StaticResource PillFocusVisual}"
+                                            ToolTip="Play"
+                                            AutomationProperties.Name="Play game"
+                                            Click="OnResumePlayClick">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="BtnBg"
+                                                        Background="{DynamicResource GlassSurfaceStrongBrush}"
+                                                        CornerRadius="16"
+                                                        SnapsToDevicePixels="True">
+                                                    <TextBlock x:Name="PlayGlyph"
+                                                               Text="&#xE768;"
+                                                               FontFamily="{DynamicResource IconFontFamily}"
+                                                               FontSize="12"
+                                                               Margin="2,0,0,0"
+                                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="BtnBg" Property="Background" Value="{DynamicResource AccentBrush}" />
+                                                        <Setter TargetName="PlayGlyph" Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="BtnBg" Property="Background" Value="{DynamicResource AccentPressedBrush}" />
+                                                        <Setter TargetName="PlayGlyph" Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

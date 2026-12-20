@@ -1,0 +1,177 @@
+<Window x:Class="GameShelf.App.Views.AddEditGameDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding DialogTitle}"
+        Width="560"
+        SizeToContent="Height"
+        MaxHeight="740"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{StaticResource AppFontFamily}"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="{Binding DialogTitle}"
+                   FontSize="19"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,18" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="520">
+            <StackPanel Margin="0,0,4,0">
+                <!-- Title -->
+                <TextBlock Text="Game Title" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                         Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,14" />
+
+                <!-- Platform & Release Year -->
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="150" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Platform / Source" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                        <ComboBox Style="{StaticResource ModernComboBoxStyle}"
+                                  ItemsSource="{Binding AvailablePlatforms}"
+                                  SelectedItem="{Binding Platform}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Release Year (Optional)" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                                 Text="{Binding ReleaseYearText, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Executable Path -->
+                <TextBlock Text="Executable Path" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             Text="{Binding ExecutablePath, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="2"
+                            Content="Browse..."
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding BrowseExecutableCommand}" />
+                </Grid>
+
+                <!-- Install Directory -->
+                <TextBlock Text="Installation Directory" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             Text="{Binding InstallDirectory, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="2"
+                            Content="Browse..."
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding BrowseInstallDirectoryCommand}" />
+                </Grid>
+
+                <!-- Launch Method & Arguments -->
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Launch Method" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                        <ComboBox Style="{StaticResource ModernComboBoxStyle}"
+                                  ItemsSource="{Binding AvailableLaunchMethods}"
+                                  SelectedItem="{Binding LaunchMethod}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Launch Arguments (Optional)" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                                 Text="{Binding LaunchArguments, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Grid>
+
+                <!-- Launch URI -->
+                <TextBlock Text="Platform Launch URI (Optional, e.g. steam://rungameid/...)" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <TextBox Style="{StaticResource ModernTextBoxStyle}"
+                         Text="{Binding LaunchUri, UpdateSourceTrigger=PropertyChanged}"
+                         Margin="0,0,0,14" />
+
+                <!-- Cover Image -->
+                <TextBlock Text="Cover Image (Optional)" FontSize="12.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,6" />
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             Text="{Binding CoverImagePath, UpdateSourceTrigger=PropertyChanged}" />
+                    <Button Grid.Column="2"
+                            Content="Choose Image..."
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Command="{Binding BrowseCoverImageCommand}" />
+                </Grid>
+
+                <!-- Flags -->
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                    <CheckBox Style="{StaticResource ModernCheckBoxStyle}"
+                              Content="Installed"
+                              IsChecked="{Binding IsInstalled}"
+                              Margin="0,0,24,0" />
+                    <CheckBox Style="{StaticResource ModernCheckBoxStyle}"
+                              Content="Mark as Favorite"
+                              IsChecked="{Binding IsFavorite}" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Validation Error -->
+        <TextBlock Grid.Row="2"
+                   Text="{Binding ValidationError}"
+                   Foreground="{DynamicResource DangerBrush}"
+                   FontSize="12.5"
+                   Margin="0,10,0,0"
+                   TextWrapping="Wrap"
+                   Visibility="{Binding ValidationError, Converter={StaticResource NonEmptyToVisibility}}" />
+
+        <!-- Actions -->
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,18,0,0">
+            <Button Content="Cancel"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    MinWidth="90"
+                    Margin="0,0,10,0"
+                    IsCancel="True"
+                    Command="{Binding CancelCommand}" />
+            <Button Content="{Binding SaveButtonText}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    MinWidth="112"
+                    IsDefault="True"
+                    Command="{Binding SaveCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

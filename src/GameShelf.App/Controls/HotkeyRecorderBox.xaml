@@ -1,0 +1,53 @@
+<UserControl x:Class="GameShelf.App.Controls.HotkeyRecorderBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="True"
+             FocusVisualStyle="{x:Null}"
+             PreviewKeyDown="OnRecorderPreviewKeyDown"
+             LostKeyboardFocus="OnRecorderLostFocus">
+    <StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border x:Name="ShortcutPill"
+                    MinWidth="156"
+                    Height="36"
+                    CornerRadius="10"
+                    Background="{DynamicResource GlassInputBrush}"
+                    BorderBrush="{DynamicResource GlassBorderStrongBrush}"
+                    BorderThickness="1"
+                    Padding="14,0"
+                    Cursor="Hand"
+                    MouseLeftButtonDown="OnPillClick">
+                <TextBlock x:Name="ShortcutText"
+                           Text="Ctrl + Alt + G"
+                           FontFamily="{DynamicResource AppFontFamily}"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <Button x:Name="RecordButton"
+                    Style="{StaticResource SecondaryButtonStyle}"
+                    Content="Change"
+                    Margin="8,0,0,0"
+                    Padding="12,7"
+                    Click="OnRecordButtonClick" />
+
+            <Button x:Name="ResetButton"
+                    Style="{StaticResource GhostButtonStyle}"
+                    Content="Reset"
+                    Margin="6,0,0,0"
+                    Padding="10,7"
+                    ToolTip="Reset to Ctrl + Alt + G"
+                    Click="OnResetButtonClick" />
+        </StackPanel>
+
+        <TextBlock x:Name="InlineMessageText"
+                   FontSize="11.5"
+                   Foreground="{DynamicResource DangerBrush}"
+                   TextWrapping="Wrap"
+                   Margin="2,6,0,0"
+                   Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

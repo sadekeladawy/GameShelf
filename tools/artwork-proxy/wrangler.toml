@@ -1,0 +1,13 @@
+name = "gameshelf-artwork-proxy"
+main = "src/index.js"
+compatibility_date = "2024-12-18"
+
+[vars]
+RATE_LIMIT_PER_MIN = "60"
+
+# Optional: enable Cloudflare's global Rate Limiting API in production by uncommenting:
+# [[unsafe.bindings]]
+# name = "RATE_LIMITER"
+# type = "ratelimit"
+# namespace_id = "1001"
+# simple = { limit = 60, period = 60 }

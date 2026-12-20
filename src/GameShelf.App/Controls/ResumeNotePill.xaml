@@ -1,0 +1,225 @@
+<UserControl x:Class="GameShelf.App.Controls.ResumeNotePill"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:GameShelf.App.Controls"
+             AllowDrop="True"
+             PreviewDragOver="OnPillDragOver"
+             Drop="OnPillDrop"
+             MouseEnter="OnPillUserActivity"
+             PreviewKeyDown="OnPillPreviewKeyDown"
+             Visibility="Collapsed">
+
+    <Border x:Name="PillRoot"
+            MaxWidth="640"
+            MinWidth="460"
+            CornerRadius="18"
+            Background="{DynamicResource GlassDrawerBackgroundBrush}"
+            BorderBrush="{DynamicResource GlassBorderStrongBrush}"
+            BorderThickness="1"
+            Effect="{DynamicResource DockSoftShadow}"
+            Padding="16,13"
+            Opacity="0"
+            SnapsToDevicePixels="True"
+            UseLayoutRounding="True">
+        <Border.RenderTransform>
+            <TranslateTransform x:Name="PillSlide" Y="18" />
+        </Border.RenderTransform>
+
+        <StackPanel DataContext="{Binding ResumeNotePrompt}">
+            <!-- Top Row: Prompt Title + Session Length + Queue Count + Skip -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE70B;"
+                               FontFamily="{DynamicResource IconFontFamily}"
+                               FontSize="13.5"
+                               Foreground="{DynamicResource AccentBrush}"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding PromptHeadline}"
+                               FontFamily="{DynamicResource DisplayFontFamily}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               TextTrimming="CharacterEllipsis"
+                               MaxWidth="390"
+                               VerticalAlignment="Center" />
+                    <Border Background="{DynamicResource GlassSurfaceStrongBrush}"
+                            CornerRadius="8"
+                            Padding="7,2"
+                            Margin="9,0,0,0"
+                            VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SessionSummaryText}"
+                                   FontSize="10.5"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </Border>
+                    <Border Background="{DynamicResource AccentSubtleBrush}"
+                            CornerRadius="8"
+                            Padding="7,2"
+                            Margin="6,0,0,0"
+                            VerticalAlignment="Center"
+                            Visibility="{Binding HasMoreQueued, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding QueueBadgeText}"
+                                   FontSize="10.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentBrush}" />
+                    </Border>
+                </StackPanel>
+
+                <Button Grid.Column="1"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Padding="8,3"
+                        ToolTip="Skip without saving (Esc)"
+                        Command="{Binding DataContext.SkipResumeNoteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <TextBlock Text="Skip" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" />
+                </Button>
+            </Grid>
+
+            <!-- Input Row: Single-Line TextBox (max 140) + Attach Screenshot + Save -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <TextBox x:Name="NoteInputBox"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             Text="{Binding NoteText, UpdateSourceTrigger=PropertyChanged}"
+                             MaxLength="140"
+                             Padding="12,8,58,8"
+                             PreviewKeyDown="OnInputPreviewKeyDown"
+                             TextChanged="OnInputTextChanged" />
+                    <TextBlock Text="e.g. Right before the boss in Chapter 4… (Ctrl+V to paste image)"
+                               FontSize="12.5"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               VerticalAlignment="Center"
+                               Margin="13,0,50,0"
+                               IsHitTestVisible="False"
+                               TextTrimming="CharacterEllipsis"
+                               Visibility="{Binding NoteText, Converter={StaticResource EmptyToVisibility}}" />
+                    <TextBlock Text="{Binding CharCountText}"
+                               FontSize="10.5"
+                               Foreground="{DynamicResource TextMutedBrush}"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"
+                               IsHitTestVisible="False" />
+                </Grid>
+
+                <Button Grid.Column="1"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Width="38"
+                        Height="36"
+                        Padding="0"
+                        Margin="8,0,0,0"
+                        ToolTip="Attach screenshot (browse, Ctrl+V, or drop image)"
+                        AutomationProperties.Name="Attach screenshot"
+                        Command="{Binding DataContext.PickResumeNoteScreenshotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                    <TextBlock Text="&#xEB9F;" FontFamily="{DynamicResource IconFontFamily}" FontSize="14" />
+                </Button>
+
+                <Button Grid.Column="2"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Content="Save"
+                        Height="36"
+                        Padding="16,0"
+                        Margin="8,0,0,0"
+                        IsEnabled="{Binding CanSave}"
+                        Command="{Binding DataContext.SaveResumeNoteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" />
+            </Grid>
+
+            <!-- Attached Screenshot Preview Bar -->
+            <Border Margin="0,10,0,0"
+                    Padding="8,6"
+                    CornerRadius="10"
+                    Background="{DynamicResource GlassSurfaceStrongBrush}"
+                    BorderBrush="{DynamicResource AccentBorderBrush}"
+                    BorderThickness="1"
+                    Visibility="{Binding HasAttachedScreenshot, Converter={StaticResource BoolToVisibility}}">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="52" Height="30" CornerRadius="6" Background="{DynamicResource CoverPlaceholderBrush}" Margin="0,0,10,0">
+                            <Grid controls:RoundedClip.Radius="5">
+                                <Image controls:LazyImage.SourcePath="{Binding AttachedFilePath}"
+                                       controls:LazyImage.DecodeWidth="104"
+                                       Stretch="UniformToFill"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       Visibility="{Binding AttachedFilePath, Converter={StaticResource NonEmptyToVisibility}}" />
+                                <Image Source="{Binding AttachedPreviewBitmap}"
+                                       Stretch="UniformToFill"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       Visibility="{Binding AttachedPreviewBitmap, Converter={StaticResource NonEmptyToVisibility}}" />
+                            </Grid>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Screenshot attached" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="Saved as a downsized copy in GameShelf — original file stays untouched" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Button HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource GhostButtonStyle}"
+                            Padding="6,3"
+                            ToolTip="Remove attached screenshot"
+                            Command="{Binding DataContext.ClearResumeNoteAttachmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                        <TextBlock Text="&#xE711;" FontFamily="{DynamicResource IconFontFamily}" FontSize="10" />
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Suggested Screenshots from This Session (click to attach; never attached automatically) -->
+            <StackPanel Margin="0,10,0,0"
+                        Visibility="{Binding HasSuggestedScreenshots, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Suggested screenshot from this session — click to attach:"
+                           FontSize="11"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="2,0,0,6" />
+                <ItemsControl ItemsSource="{Binding SuggestedScreenshots}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource GhostButtonStyle}"
+                                    Padding="0"
+                                    Margin="0,0,8,4"
+                                    ToolTip="{Binding SourceFolderLabel}"
+                                    Command="{Binding DataContext.SelectSuggestedScreenshotCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}">
+                                <Border CornerRadius="8"
+                                        Background="{DynamicResource GlassSurfaceStrongBrush}"
+                                        BorderBrush="{DynamicResource GlassBorderBrush}"
+                                        BorderThickness="1"
+                                        Padding="4">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Border Width="54" Height="32" CornerRadius="5" Background="{DynamicResource CoverPlaceholderBrush}">
+                                            <Grid controls:RoundedClip.Radius="5">
+                                                <Image controls:LazyImage.SourcePath="{Binding SourceFilePath}"
+                                                       controls:LazyImage.DecodeWidth="108"
+                                                       Stretch="UniformToFill"
+                                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                            </Grid>
+                                        </Border>
+                                        <StackPanel Margin="7,0,6,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding SourceFolderLabel}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                            <TextBlock Text="{Binding TimeLabel}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

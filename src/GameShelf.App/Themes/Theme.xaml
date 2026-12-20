@@ -1,0 +1,147 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ==================== TYPOGRAPHY (Segoe UI Variable + Cascadia Mono for tabular figures) ==================== -->
+    <FontFamily x:Key="AppFontFamily">Segoe UI Variable Text, Segoe UI, Arial</FontFamily>
+    <FontFamily x:Key="DisplayFontFamily">Segoe UI Variable Display, Segoe UI Variable Text, Segoe UI</FontFamily>
+    <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Courier New</FontFamily>
+    <FontFamily x:Key="IconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <sys:Double x:Key="FontSizeTitle">28</sys:Double>
+    <sys:Double x:Key="FontSizeSection">18</sys:Double>
+    <sys:Double x:Key="FontSizeBody">14</sys:Double>
+    <sys:Double x:Key="FontSizeSecondary">12</sys:Double>
+    <sys:Double x:Key="FontSizeCaption">11</sys:Double>
+
+    <!-- Consistent Icon Scale (Segoe Fluent Icons) -->
+    <sys:Double x:Key="IconSizeDock">20</sys:Double>
+    <sys:Double x:Key="IconSizeButton">16</sys:Double>
+    <sys:Double x:Key="IconSizeInline">14</sys:Double>
+
+    <!-- ==================== 4 / 8 PX SPACING SYSTEM (4 / 8 / 12 / 16 / 24 / 32) ==================== -->
+    <sys:Double x:Key="Space4">4</sys:Double>
+    <sys:Double x:Key="Space8">8</sys:Double>
+    <sys:Double x:Key="Space12">12</sys:Double>
+    <sys:Double x:Key="Space16">16</sys:Double>
+    <sys:Double x:Key="Space24">24</sys:Double>
+    <sys:Double x:Key="Space32">32</sys:Double>
+
+    <Thickness x:Key="PageHorizontalPadding">32,0,32,0</Thickness>
+    <Thickness x:Key="PageContentMargin">32,16,32,120</Thickness>
+    <Thickness x:Key="CardPadding">20</Thickness>
+    <Thickness x:Key="SubCardPadding">16,12</Thickness>
+
+    <!-- ==================== NESTED CORNER RADII (Outer 16 -> Sub 12 -> Control 8 -> Tag 6) ==================== -->
+    <CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="CoverInnerCornerRadius">11</CornerRadius>
+    <CornerRadius x:Key="PanelCornerRadius">16</CornerRadius>
+    <CornerRadius x:Key="HeroCornerRadius">16</CornerRadius>
+    <CornerRadius x:Key="DockCornerRadius">16</CornerRadius>
+    <CornerRadius x:Key="PillCornerRadius">16</CornerRadius>
+    <CornerRadius x:Key="ControlCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="SmallControlCornerRadius">6</CornerRadius>
+
+    <!-- ==================== CENTRAL ANIMATION TUNING (Unified Ease-Out Curve, Zero Bounce) ==================== -->
+    <sys:Int32 x:Key="AnimDockIndicatorMs">220</sys:Int32>
+    <sys:Int32 x:Key="AnimDockMicroMs">140</sys:Int32>
+    <sys:Int32 x:Key="AnimPageOutMs">120</sys:Int32>
+    <sys:Int32 x:Key="AnimPageInMs">220</sys:Int32>
+    <sys:Int32 x:Key="AnimStaggerStepMs">40</sys:Int32>
+    <sys:Int32 x:Key="AnimCardHoverMs">150</sys:Int32>
+    <sys:Int32 x:Key="AnimFavoritePopMs">180</sys:Int32>
+    <sys:Int32 x:Key="AnimDrawerMs">220</sys:Int32>
+    <sys:Int32 x:Key="AnimSearchExpandMs">180</sys:Int32>
+    <sys:Int32 x:Key="AnimToastMs">180</sys:Int32>
+
+    <Duration x:Key="AnimFastDuration">0:0:0.15</Duration>
+    <Duration x:Key="AnimMediumDuration">0:0:0.22</Duration>
+    <Duration x:Key="AnimSlowDuration">0:0:0.26</Duration>
+
+    <CubicEase x:Key="EaseOutCubic" EasingMode="EaseOut" />
+    <CubicEase x:Key="EaseOutBack" EasingMode="EaseOut" />
+    <CubicEase x:Key="EaseInOutCubic" EasingMode="EaseInOut" />
+
+    <!-- ==================== NEUTRAL GRAPHITE TRANSLUCENCY BASE & FALLBACK ==================== -->
+    <!-- Pure dark graphite (#141416 fallback, #18181B Acrylic/Mica tint) so only game artwork carries hue -->
+    <Color x:Key="WindowFallbackColor">#FF141416</Color>
+    <Color x:Key="WindowBaseTintColor">#4F18181B</Color>
+
+    <SolidColorBrush x:Key="WindowFallbackBrush" Color="{StaticResource WindowFallbackColor}" />
+    <SolidColorBrush x:Key="WindowTintBrush" Color="{StaticResource WindowBaseTintColor}" />
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowFallbackColor}" />
+
+    <!-- ==================== NEUTRAL GLASS SURFACES (Calm tonal steps over Acrylic/Mica) ==================== -->
+    <SolidColorBrush x:Key="GlassSurfaceBrush" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="GlassSurfaceStrongBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="GlassSurfaceHoverBrush" Color="#1CFFFFFF" />
+    <SolidColorBrush x:Key="GlassSurfacePressedBrush" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="GlassInputBrush" Color="#10FFFFFF" />
+    <SolidColorBrush x:Key="GlassInputFocusedBrush" Color="#18FFFFFF" />
+    <SolidColorBrush x:Key="CoverPlaceholderBrush" Color="#4818181B" />
+
+    <!-- Custom Title Bar Caption Button Hover Brushes -->
+    <SolidColorBrush x:Key="TitleBarHoverBrush" Color="#18FFFFFF" />
+    <SolidColorBrush x:Key="TitleBarPressedBrush" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="TitleBarCloseHoverBrush" Color="#E8C42B1C" />
+
+    <!-- Floating / Overlaid Translucent Graphite Scrims (no BlurEffect needed) -->
+    <SolidColorBrush x:Key="GlassDockBackgroundBrush" Color="#EC141416" />
+    <SolidColorBrush x:Key="GlassDockSheenBrush" Color="#10FFFFFF" />
+    <SolidColorBrush x:Key="GlassDrawerBackgroundBrush" Color="#F0161618" />
+    <SolidColorBrush x:Key="GlassPopupBackgroundBrush" Color="#F41C1C1F" />
+    <SolidColorBrush x:Key="GlassToastBackgroundBrush" Color="#EC1A1A1D" />
+    <SolidColorBrush x:Key="GlassScrimBrush" Color="#7609090B" />
+    <SolidColorBrush x:Key="CardHoverScrimBrush" Color="#560B0B0D" />
+    <SolidColorBrush x:Key="HeroArtScrimBrush" Color="#82101013" />
+    <SolidColorBrush x:Key="BadgeDarkBackingBrush" Color="#CC141417" />
+
+    <!-- ==================== QUIET HAIRLINE BORDERS (7-12% white opacity) ==================== -->
+    <SolidColorBrush x:Key="GlassBorderBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="GlassBorderStrongBrush" Color="#1EFFFFFF" />
+    <SolidColorBrush x:Key="GlassBorderHoverBrush" Color="#2BFFFFFF" />
+    <SolidColorBrush x:Key="GlassDividerBrush" Color="#12FFFFFF" />
+    <SolidColorBrush x:Key="ButtonTopHighlightBrush" Color="#1FFFFFFF" />
+
+    <!-- ==================== THREE NEUTRAL TEXT ROLES (>= 4.5:1 contrast on dark graphite) ==================== -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFEDEDED" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#FFA1A1A6" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#FF85858B" />
+
+    <!-- ==================== TONED SEMANTIC & STATUS BRUSHES ==================== -->
+    <SolidColorBrush x:Key="RunningBrush" Color="#FF4CC38A" />
+    <SolidColorBrush x:Key="RunningSubtleBrush" Color="#244CC38A" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#FFE5A64E" />
+    <SolidColorBrush x:Key="WarningSubtleBrush" Color="#24E5A64E" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#FFE5484D" />
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="#FFEC6165" />
+    <SolidColorBrush x:Key="DangerSubtleBrush" Color="#24E5484D" />
+    <SolidColorBrush x:Key="FavoriteRoseBrush" Color="#FFD9577C" />
+
+    <!-- Soft Neutral Shadow (used sparingly on Dock, Drawer & Popups only) -->
+    <DropShadowEffect x:Key="DockSoftShadow"
+                      Color="#000000"
+                      Direction="270"
+                      ShadowDepth="6"
+                      BlurRadius="24"
+                      Opacity="0.34" />
+
+    <DropShadowEffect x:Key="ToastSoftShadow"
+                      Color="#000000"
+                      Direction="270"
+                      ShadowDepth="4"
+                      BlurRadius="16"
+                      Opacity="0.28" />
+
+    <!-- ==================== COMPATIBILITY ALIASES FOR DIALOGS ==================== -->
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#F0161618" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#0DFFFFFF" />
+    <SolidColorBrush x:Key="SurfaceElevatedBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#1CFFFFFF" />
+    <SolidColorBrush x:Key="SurfaceSelectedBrush" Color="#24FFFFFF" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#10FFFFFF" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#14FFFFFF" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#1EFFFFFF" />
+    <SolidColorBrush x:Key="FavoriteBrush" Color="#FFD9577C" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#FF4CC38A" />
+</ResourceDictionary>

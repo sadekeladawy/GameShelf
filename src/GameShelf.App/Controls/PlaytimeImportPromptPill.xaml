@@ -1,0 +1,63 @@
+<UserControl x:Class="GameShelf.App.Controls.PlaytimeImportPromptPill"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Visibility="{Binding ShowPlaytimeImportPrompt, Converter={StaticResource BoolToVisibility}}">
+    <Border Background="{DynamicResource GlassDockBackgroundBrush}"
+            BorderBrush="{DynamicResource GlassBorderStrongBrush}"
+            BorderThickness="1"
+            CornerRadius="16"
+            Padding="16,12"
+            MaxWidth="560"
+            Effect="{StaticResource DockSoftShadow}"
+            SnapsToDevicePixels="True"
+            UseLayoutRounding="True">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Width="32"
+                    Height="32"
+                    CornerRadius="10"
+                    Background="{DynamicResource AccentSubtleBrush}"
+                    VerticalAlignment="Center"
+                    Margin="0,0,12,0">
+                <TextBlock Text="&#xE823;"
+                           FontFamily="{StaticResource IconFontFamily}"
+                           FontSize="15"
+                           Foreground="{DynamicResource AccentBrush}"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center" />
+            </Border>
+
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
+                <TextBlock Text="Import your existing playtime from Steam and others?"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="Read-only local scan · preview every game before anything is saved."
+                           FontSize="11.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="Not now"
+                        Style="{StaticResource GhostButtonStyle}"
+                        Padding="10,6"
+                        FontSize="12"
+                        Margin="0,0,6,0"
+                        Command="{Binding DismissPlaytimeImportPromptCommand}" />
+                <Button Content="Review"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Padding="14,6"
+                        FontSize="12"
+                        Command="{Binding ReviewPlaytimeImportPromptCommand}" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

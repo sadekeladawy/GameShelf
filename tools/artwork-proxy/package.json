@@ -1,0 +1,13 @@
+{
+  "name": "gameshelf-artwork-proxy",
+  "version": "1.6.1",
+  "private": true,
+  "description": "Minimal Cloudflare Worker proxy for GameShelf SteamGridDB artwork requests",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

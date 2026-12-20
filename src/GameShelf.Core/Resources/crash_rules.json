@@ -1,0 +1,166 @@
+{
+  "version": "1.6.0",
+  "rules": [
+    {
+      "key": "missing_executable",
+      "title": "Game executable file is missing",
+      "explanation": "The game executable could not be found at its configured path. It may have been moved, renamed, quarantined by antivirus, or uninstalled.",
+      "confidence": "High",
+      "condition": "executable_missing",
+      "actions": [
+        { "label": "Locate executable", "kind": "LocateExecutable", "explanation": "Choose the updated game .exe file." },
+        { "label": "Verify files in Steam", "kind": "VerifySteamFiles", "explanation": "Ask Steam to restore any missing files." }
+      ]
+    },
+    {
+      "key": "elevation_required",
+      "title": "Administrator permission required",
+      "explanation": "This game's manifest requests administrator privileges, while GameShelf is running normally. You can choose to run this game as administrator next time.",
+      "confidence": "High",
+      "condition": "elevation_required",
+      "actions": [
+        { "label": "Run as administrator next time", "kind": "RunAsAdministrator", "explanation": "Saves a per-game preference to launch with elevation prompt next time." }
+      ]
+    },
+    {
+      "key": "zone_identifier_blocked",
+      "title": "Executable blocked by Windows download protection",
+      "explanation": "Windows marked this file as downloaded from the internet (Mark-of-the-Web Zone.Identifier), which can block it from starting cleanly.",
+      "confidence": "Likely",
+      "condition": "zone_identifier_blocked",
+      "actions": [
+        { "label": "Unblock file", "kind": "UnblockFile", "explanation": "Removes the Windows Zone.Identifier download tag from this executable only." }
+      ]
+    },
+    {
+      "key": "missing_directx_runtime",
+      "title": "DirectX runtime components are missing",
+      "explanation": "DirectX End-User Runtime libraries (such as d3dx9 or xinput1_3) appear to be missing on this PC.",
+      "confidence": "High",
+      "modulePatterns": ["d3dx9_", "d3dx10_", "d3dx11_", "xinput1_3", "d3dcompiler_"],
+      "condition": "missing_directx_dll",
+      "actions": [
+        { "label": "Open download page", "kind": "OpenOfficialLink", "target": "https://www.microsoft.com/en-us/download/details.aspx?id=35", "explanation": "Opens Microsoft's official DirectX End-User Runtime download page." }
+      ]
+    },
+    {
+      "key": "missing_vc_runtime",
+      "title": "Required Visual C++ runtime is missing",
+      "explanation": "A required runtime is missing (Visual C++ Redistributable). Installing both the x86 and x64 packages from Microsoft usually fixes this.",
+      "confidence": "High",
+      "exceptionCodes": ["0xC0000135", "0xC000007B"],
+      "modulePatterns": ["vcruntime140", "msvcp140", "msvcr100", "msvcr120", "msvcp120", "api-ms-win-crt-", "ucrtbase"],
+      "condition": "missing_vc_dll",
+      "actions": [
+        { "label": "Open download page", "kind": "OpenOfficialLink", "target": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist", "explanation": "Opens Microsoft's official Visual C++ Redistributable download page (install both x86 and x64)." }
+      ]
+    },
+    {
+      "key": "bitness_mismatch",
+      "title": "32-bit / 64-bit DLL mismatch",
+      "explanation": "Windows could not load one of the game's DLLs due to a 32-bit vs 64-bit mismatch (0xC000007B). Installing both x86 and x64 Visual C++ Redistributables or verifying game files usually resolves this.",
+      "confidence": "Likely",
+      "exceptionCodes": ["0xC000007B"],
+      "win32Codes": [193],
+      "actions": [
+        { "label": "Open download page", "kind": "OpenOfficialLink", "target": "https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist", "explanation": "Install both x86 and x64 Microsoft Visual C++ packages." },
+        { "label": "Verify files in Steam", "kind": "VerifySteamFiles" }
+      ]
+    },
+    {
+      "key": "gpu_driver_nvidia",
+      "title": "NVIDIA graphics driver problem",
+      "explanation": "The crash happened inside an NVIDIA graphics driver module. Updating or doing a clean reinstall of your GPU driver is recommended.",
+      "confidence": "High",
+      "modulePatterns": ["nvwgf2umx", "nvwgf2um", "nvlddmkm", "nvoglv64", "nvoglv32", "nvd3dumx", "nvgpucomp"],
+      "actions": [
+        { "label": "NVIDIA driver downloads", "kind": "OpenOfficialLink", "target": "https://www.nvidia.com/Download/index.aspx", "explanation": "Opens the official NVIDIA driver download page." }
+      ]
+    },
+    {
+      "key": "gpu_driver_amd",
+      "title": "AMD graphics driver problem",
+      "explanation": "The crash happened inside an AMD graphics driver module. Updating or doing a clean reinstall of Adrenalin drivers is recommended.",
+      "confidence": "High",
+      "modulePatterns": ["atidxx64", "atidxx32", "amdxc64", "amdxc32", "atiumdag", "atio6axx"],
+      "actions": [
+        { "label": "AMD driver downloads", "kind": "OpenOfficialLink", "target": "https://www.amd.com/en/support/download/drivers.html", "explanation": "Opens the official AMD driver support page." }
+      ]
+    },
+    {
+      "key": "gpu_driver_intel",
+      "title": "Intel graphics driver problem",
+      "explanation": "The crash happened inside an Intel graphics driver module. Updating your Intel GPU driver is recommended.",
+      "confidence": "High",
+      "modulePatterns": ["igd10iumd64", "igd12umd64", "igdumdim64", "igd10um64", "igxe", "igc64"],
+      "actions": [
+        { "label": "Intel driver downloads", "kind": "OpenOfficialLink", "target": "https://www.intel.com/content/www/us/en/download-center/home.html", "explanation": "Opens the official Intel Download Center." }
+      ]
+    },
+    {
+      "key": "gpu_device_hung",
+      "title": "GPU stopped responding",
+      "explanation": "The graphics device stopped responding (DXGI device removed / hang). This can happen from a driver bug, overheating, or an unstable GPU overclock.",
+      "confidence": "Likely",
+      "exceptionCodes": ["0x887A0005", "0x887A0006", "0x887A0007"],
+      "eventIds": [1002],
+      "actions": [
+        { "label": "Open install folder", "kind": "OpenInstallFolder" }
+      ]
+    },
+    {
+      "key": "overlay_or_av_hook",
+      "title": "Third-party overlay or antivirus hook crashed",
+      "explanation": "The faulting module looks like an overlay or security hook injected into the game. Try temporarily disabling overlays (Discord, RivaTuner/RTSS, Steam/Epic overlay) or checking antivirus exclusions.",
+      "confidence": "Likely",
+      "modulePatterns": ["rtsshooks", "discordhook", "gameoverlayrenderer", "eosovh", "fraps", "nahimic", "specialk", "avast", "avg", "bdhkm", "mbae", "kloehk", "obs-vulkan", "graphics-hook"],
+      "actions": [
+        { "label": "Open install folder", "kind": "OpenInstallFolder" }
+      ]
+    },
+    {
+      "key": "dotnet_runtime_error",
+      "title": ".NET runtime error in game",
+      "explanation": "The game exited due to an unhandled .NET runtime exception. Verifying game files or installing the required .NET Desktop Runtime may help.",
+      "confidence": "Likely",
+      "exceptionCodes": ["0xE0434352"],
+      "eventIds": [1026],
+      "actions": [
+        { "label": "Verify files in Steam", "kind": "VerifySteamFiles" },
+        { "label": "Official .NET downloads", "kind": "OpenOfficialLink", "target": "https://dotnet.microsoft.com/en-us/download/dotnet" }
+      ]
+    },
+    {
+      "key": "access_violation_game",
+      "title": "The game itself crashed",
+      "explanation": "The game closed with a memory access violation or internal crash inside its own code. Try verifying game files, checking for updates, or running in compatibility mode.",
+      "confidence": "Likely",
+      "exceptionCodes": ["0xC0000005", "0xC0000409", "0xC00000FD", "0xC0000142", "0x80000003"],
+      "actions": [
+        { "label": "Verify files in Steam", "kind": "VerifySteamFiles" },
+        { "label": "Open install folder", "kind": "OpenInstallFolder" }
+      ]
+    },
+    {
+      "key": "low_disk_space",
+      "title": "Very low free disk space",
+      "explanation": "The drive containing this game is nearly full, which can prevent startup, shader cache writes, or save files.",
+      "confidence": "Possible",
+      "condition": "low_disk_space",
+      "actions": [
+        { "label": "Open install folder", "kind": "OpenInstallFolder" }
+      ]
+    },
+    {
+      "key": "access_denied",
+      "title": "Access denied when starting the game",
+      "explanation": "Windows denied permission to start this executable. Antivirus quarantine, file permissions, or administrator rights may be involved.",
+      "confidence": "Likely",
+      "win32Codes": [5],
+      "actions": [
+        { "label": "Run as administrator next time", "kind": "RunAsAdministrator" },
+        { "label": "Open install folder", "kind": "OpenInstallFolder" }
+      ]
+    }
+  ]
+}

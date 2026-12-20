@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Aurora Green -->
+    <Color x:Key="AccentColor">#FF52D19A</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FF52D19A" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#FF6ADCAE" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#FF3DB882" />
+    <SolidColorBrush x:Key="AccentSubtleBrush" Color="#1F52D19A" />
+    <SolidColorBrush x:Key="AccentBorderBrush" Color="#4D52D19A" />
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#FF7EE0B5" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FF141416" />
+</ResourceDictionary>

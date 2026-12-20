@@ -1,0 +1,12 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Dusk Violet -->
+    <Color x:Key="AccentColor">#FFB084F5</Color>
+    <SolidColorBrush x:Key="AccentBrush" Color="#FFB084F5" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#FFC29EF8" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#FF9768E2" />
+    <SolidColorBrush x:Key="AccentSubtleBrush" Color="#1FB084F5" />
+    <SolidColorBrush x:Key="AccentBorderBrush" Color="#4DB084F5" />
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#FFD97AB8" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FF141416" />
+</ResourceDictionary>

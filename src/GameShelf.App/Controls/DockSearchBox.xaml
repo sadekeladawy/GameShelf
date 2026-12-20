@@ -1,0 +1,111 @@
+<UserControl x:Class="GameShelf.App.Controls.DockSearchBox"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False">
+    <Border x:Name="PillBorder"
+            Height="40"
+            Width="200"
+            CornerRadius="20"
+            Background="{DynamicResource GlassInputBrush}"
+            BorderBrush="{DynamicResource GlassBorderBrush}"
+            BorderThickness="1"
+            Cursor="IBeam"
+            SnapsToDevicePixels="True"
+            MouseLeftButtonDown="OnPillMouseLeftButtonDown">
+        <Grid ClipToBounds="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="40" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Magnifier Icon (acts as expand trigger in compact mode) -->
+            <Button Grid.Column="0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Focusable="False"
+                    ToolTip="Search games (Ctrl+F)"
+                    AutomationProperties.Name="Search games"
+                    Click="OnIconButtonClick">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent">
+                            <TextBlock x:Name="SearchGlyph"
+                                       Text="&#xE721;"
+                                       FontFamily="{StaticResource IconFontFamily}"
+                                       FontSize="{DynamicResource IconSizeButton}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SearchGlyph" Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <!-- Live Search Input + Placeholder (optically vertically centered) -->
+            <Grid x:Name="InputHost" Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock x:Name="PlaceholderText"
+                           Text="{Binding Placeholder, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                           FontFamily="{StaticResource AppFontFamily}"
+                           FontSize="{DynamicResource FontSizeBody}"
+                           Foreground="{DynamicResource TextMutedBrush}"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False"
+                           Visibility="{Binding Text, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource EmptyToVisibility}}" />
+
+                <TextBox x:Name="SearchInput"
+                         Text="{Binding Text, RelativeSource={RelativeSource AncestorType=UserControl}, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         Foreground="{DynamicResource TextPrimaryBrush}"
+                         CaretBrush="{DynamicResource AccentBrush}"
+                         SelectionBrush="{DynamicResource AccentBrush}"
+                         FontFamily="{StaticResource AppFontFamily}"
+                         FontSize="{DynamicResource FontSizeBody}"
+                         VerticalContentAlignment="Center"
+                         Padding="0,0,4,0"
+                         AutomationProperties.Name="Search games"
+                         GotKeyboardFocus="OnInputGotFocus"
+                         LostKeyboardFocus="OnInputLostFocus"
+                         PreviewKeyDown="OnInputPreviewKeyDown" />
+            </Grid>
+
+            <!-- Clear Button -->
+            <Button x:Name="ClearButton"
+                    Grid.Column="2"
+                    Width="28"
+                    Height="28"
+                    Margin="0,0,6,0"
+                    Cursor="Hand"
+                    Focusable="False"
+                    ToolTip="Clear search (Esc)"
+                    AutomationProperties.Name="Clear search"
+                    Visibility="{Binding Text, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource NonEmptyToVisibility}}"
+                    Click="OnClearClick">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="Transparent" CornerRadius="14">
+                            <TextBlock Text="&#xE711;"
+                                       FontFamily="{StaticResource IconFontFamily}"
+                                       FontSize="10"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource GlassSurfaceHoverBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>
