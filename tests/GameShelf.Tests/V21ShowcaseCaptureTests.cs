@@ -260,7 +260,7 @@ public sealed class V21ShowcaseCaptureTests
         }
     }
 
-    private static string CreatePoster(string path, System.Drawing.Color c1, System.Drawing.Color c2, string title, string sub)
+    internal static string CreatePoster(string path, System.Drawing.Color c1, System.Drawing.Color c2, string title, string sub)
     {
         using var bmp = new Bitmap(600, 900);
         using (var g = Graphics.FromImage(bmp))
@@ -282,7 +282,7 @@ public sealed class V21ShowcaseCaptureTests
         return path;
     }
 
-    private static string CreateBackdrop(string path, System.Drawing.Color c1, System.Drawing.Color c2, System.Drawing.Color glow)
+    internal static string CreateBackdrop(string path, System.Drawing.Color c1, System.Drawing.Color c2, System.Drawing.Color glow)
     {
         using var bmp = new Bitmap(1280, 720);
         using (var g = Graphics.FromImage(bmp))
@@ -301,7 +301,7 @@ public sealed class V21ShowcaseCaptureTests
         return path;
     }
 
-    private static void CapturePng(FrameworkElement el, string path)
+    internal static void CapturePng(FrameworkElement el, string path)
     {
         el.UpdateLayout();
         int w = Math.Max(1, (int)Math.Round(el.ActualWidth));
@@ -314,7 +314,7 @@ public sealed class V21ShowcaseCaptureTests
         enc.Save(fs);
     }
 
-    private static T? FindDescendant<T>(DependencyObject? parent) where T : DependencyObject
+    internal static T? FindDescendant<T>(DependencyObject? parent) where T : DependencyObject
     {
         if (parent is null) return null;
         int n = VisualTreeHelper.GetChildrenCount(parent);
@@ -328,7 +328,7 @@ public sealed class V21ShowcaseCaptureTests
         return null;
     }
 
-    private sealed class FakeDialog : IDialogService
+    internal class FakeDialog : IDialogService
     {
         public Game? ShowEditGameDialog(Game game) => null;
         public IReadOnlyList<DiscoveredGame>? ShowScanReviewDialog(IReadOnlyList<DiscoveredGame> pendingGames) => null;

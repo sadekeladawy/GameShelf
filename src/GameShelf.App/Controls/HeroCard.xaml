@@ -27,7 +27,7 @@
                        controls:LazyImage.DecodeWidth="960"
                        controls:LazyImage.EnforceNativeCap="False"
                        Stretch="UniformToFill"
-                       Opacity="0.30"
+                       Opacity="0.85"
                        RenderOptions.BitmapScalingMode="HighQuality"
                        IsHitTestVisible="False"
                        Visibility="{Binding HasHeroBackdrop, Converter={StaticResource BoolToVisibility}}" />
@@ -116,10 +116,10 @@
                         <TextBlock Grid.Row="1"
                                    Text="{Binding Title}"
                                    FontFamily="{DynamicResource DisplayFontFamily}"
-                                   FontSize="{DynamicResource FontSizeTitle}"
+                                   FontSize="32"
                                    FontWeight="SemiBold"
-                                   LineHeight="34"
-                                   MaxHeight="70"
+                                   LineHeight="38"
+                                   MaxHeight="78"
                                    TextWrapping="Wrap"
                                    TextTrimming="CharacterEllipsis"
                                    Foreground="{DynamicResource TextPrimaryBrush}"
@@ -176,7 +176,7 @@
                                                TextTrimming="CharacterEllipsis"
                                                VerticalAlignment="Center" />
                                     <TextBlock Grid.Column="1"
-                                               FontFamily="{DynamicResource MonoFontFamily}"
+                                               FontFamily="{DynamicResource NumberFontFamily}"
                                                FontSize="{DynamicResource FontSizeCaption}"
                                                Typography.NumeralAlignment="Tabular"
                                                Foreground="{DynamicResource TextMutedBrush}"
@@ -214,7 +214,7 @@
                                            VerticalAlignment="Center"
                                            Margin="0,1,6,0" />
                                 <TextBlock Text="{Binding PlaytimeText}"
-                                           FontFamily="{DynamicResource MonoFontFamily}"
+                                           FontFamily="{DynamicResource NumberFontFamily}"
                                            FontSize="{DynamicResource FontSizeSecondary}"
                                            Typography.NumeralAlignment="Tabular"
                                            Foreground="{DynamicResource TextSecondaryBrush}"
@@ -349,18 +349,13 @@
 
         <!-- Compact "Resume" Row: pixel-aligned left & right with Hero Card via EqualColumnsPanel (12px gap) -->
         <StackPanel x:Name="ResumeSectionHost"
-                    Margin="0,16,0,0"
+                    Margin="0,24,0,0"
                     Visibility="{Binding HasResumeGames, Converter={StaticResource BoolToVisibility}}">
             <StackPanel.RenderTransform>
                 <TranslateTransform x:Name="ResumeEntranceTransform" Y="0" />
             </StackPanel.RenderTransform>
 
-            <TextBlock Text="Resume"
-                       FontFamily="{DynamicResource AppFontFamily}"
-                       FontSize="{DynamicResource FontSizeSecondary}"
-                       FontWeight="SemiBold"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="0,0,0,8" />
+            <TextBlock Text="Resume" Style="{StaticResource SectionHeadingStyle}" Margin="0,0,0,12" />
 
             <ItemsControl ItemsSource="{Binding ResumeGames}">
                 <ItemsControl.ItemsPanel>

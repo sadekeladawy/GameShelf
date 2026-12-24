@@ -340,8 +340,9 @@ public sealed class VirtualizingWrapPanel : VirtualizingPanel, IScrollInfo
                     double bottom = top + _effectiveItemHeight;
                     if (top < VerticalOffset)
                         SetVerticalOffset(top);
-                    else if (bottom > VerticalOffset + ViewportHeight)
-                        SetVerticalOffset(bottom - ViewportHeight);
+                    // BottomPadding is the strip the floating dock covers.
+                    else if (bottom + BottomPadding > VerticalOffset + ViewportHeight)
+                        SetVerticalOffset(Math.Min(top, bottom + BottomPadding - ViewportHeight));
                 }
             }
         }

@@ -195,7 +195,7 @@
                                                Foreground="{DynamicResource TextMutedBrush}"
                                                VerticalAlignment="Center" />
                                     <TextBlock Text="{Binding EstimatedDurationChip}"
-                                               FontFamily="{StaticResource MonoFontFamily}"
+                                               FontFamily="{StaticResource NumberFontFamily}"
                                                Typography.NumeralAlignment="Tabular"
                                                FontSize="11.5"
                                                FontWeight="Medium"

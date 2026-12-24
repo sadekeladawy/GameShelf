@@ -22,7 +22,7 @@
                 <Grid>
                     <!-- Subtle Hover Pill (Active highlight is rendered by the shared sliding DockActivePill) -->
                     <Border x:Name="PillBg"
-                            CornerRadius="22"
+                            CornerRadius="12"
                             Background="Transparent"
                             SnapsToDevicePixels="True" />
 

@@ -1,0 +1,59 @@
+name: Release
+
+# Pushing a tag such as v2.6.0 builds the installer and publishes it.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check that the tag matches the app version
+        run: |
+          $version = ([xml](Get-Content src/GameShelf.App/GameShelf.App.csproj)).Project.PropertyGroup.Version | Where-Object { $_ }
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
+
+      - name: Build the app
+        run: dotnet publish src/GameShelf.App/GameShelf.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -p:DebugSymbols=false -o publish/standalone
+
+      - name: Build the installer and the zip
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Qp installer\GameShelf.iss
+          if ($LASTEXITCODE) { throw "Inno Setup failed" }
+          Copy-Item installer/Notices publish/standalone/Notices -Recurse
+          Copy-Item LICENSE publish/standalone
+          Compress-Archive publish/standalone/* "dist/GameShelf-$($env:GITHUB_REF_NAME.TrimStart('v'))-win-x64.zip"
+          Get-ChildItem dist -File | ForEach-Object { "$((Get-FileHash $_).Hash.ToLower())  $($_.Name)" } | Set-Content dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Install it and open the app
+        run: |
+          $dir = "$env:RUNNER_TEMP\GameShelf"
+          $setup = Start-Process dist\GameShelf-Setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/CURRENTUSER', "/DIR=$dir" -Wait -PassThru
+          if ($setup.ExitCode) { throw "The installer exited with $($setup.ExitCode)" }
+          $app = Start-Process "$dir\GameShelf.exe" -PassThru
+          Start-Sleep 15
+          if ($app.HasExited) { throw "GameShelf closed on start with $($app.ExitCode)" }
+          Stop-Process $app
+          (Get-Item "$dir\GameShelf.exe").VersionInfo.FileVersion
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME (Get-ChildItem dist -File).FullName --title "GameShelf $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file docs/release-notes.md --latest
+          if ($LASTEXITCODE) { throw "Could not create the release" }

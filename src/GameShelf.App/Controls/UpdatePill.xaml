@@ -1,0 +1,42 @@
+<UserControl x:Class="GameShelf.App.Controls.UpdatePill"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Style>
+        <Style TargetType="UserControl">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsUpdateNoticeOpen}" Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+                <!-- Both notices sit above the dock, so this one waits its turn -->
+                <DataTrigger Binding="{Binding ShowPlaytimeImportPrompt}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Style>
+    <Border Background="{DynamicResource GlassDockBackgroundBrush}"
+            BorderBrush="{DynamicResource GlassBorderStrongBrush}"
+            BorderThickness="1"
+            CornerRadius="16"
+            Padding="16,12"
+            MaxWidth="600"
+            Effect="{StaticResource DockSoftShadow}"
+            SnapsToDevicePixels="True"
+            UseLayoutRounding="True">
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="Skip this version" Style="{StaticResource GhostButtonStyle}" Padding="10,6" Command="{Binding SkipUpdateCommand}" />
+                <Button Content="Later" Style="{StaticResource GhostButtonStyle}" Padding="10,6" Margin="0,0,8,0" Command="{Binding DismissUpdateCommand}" />
+                <Button Content="View release" Style="{StaticResource PrimaryButtonStyle}" Padding="14,6" FontSize="12" Command="{Binding OpenUpdatePageCommand}" />
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                <TextBlock Text="{Binding UpdateTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="Opens the download page on GitHub"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,2,0,0" />
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</UserControl>

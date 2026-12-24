@@ -1,10 +1,10 @@
 # Using GameShelf on Windows
 
-## Run the packaged version
+## Install
 
-Extract the entire win-x64 archive to its own folder. Open GameShelf.exe from there. Keep the other files in place. It includes the x64 desktop runtime. The preview is unsigned.
+Run GameShelf-Setup.exe. If you use the .zip instead, extract all of it to its own folder and open GameShelf.exe from there. Both include the desktop runtime. The app is unsigned.
 
-Quit older versions first, including the tray icon. To keep a rollback copy before the first launch, close GameShelf and copy %LOCALAPPDATA%\GameShelf and any custom Save Vault directory to a different location. The Default profile reuses existing library data. Launching this preview can migrate the database and stored preferences.
+Quit older versions first, including the tray icon. To keep a rollback copy before the first launch, close GameShelf and copy %LOCALAPPDATA%\GameShelf and any custom Save Vault directory to a different location. The Default profile reuses existing library data. Launching a newer version can migrate the database and stored preferences.
 
 ## Explore the library
 
@@ -15,6 +15,17 @@ Quit older versions first, including the tray icon. To keep a rollback copy befo
 * Store launches wait for a matching process. If detection times out, check the store, retry or locate the executable. If Windows denies the tray icon, the app stays available from the taskbar.
 * Focus Sweep is optional. Review its preview and enter a list of allowed process names before enabling it. A blank list keeps the existing sweep rules. Closing apps can interrupt work. The app cannot recreate unsaved documents.
 * With a controller on Home, X opens the Spotlight journal when no grid item is selected and the game has a note. With details open use LB and RB to change tabs.
+
+## Use mods
+
+1. Close the game. Open it in GameShelf and choose **Mods**.
+2. Leave **Install new mods in** on **Choose for me**, or pick the folder the mod's instructions name.
+3. Choose **Add .zip** or **Add folder**. The mod is copied into GameShelf and starts switched off.
+4. Turn it on. GameShelf backs up each original file it replaces. Turn it off to restore them.
+
+Turn mods off before you verify or uninstall a game in its store. Mod copies and backups live in `%LOCALAPPDATA%\GameShelf\mods`. Do not delete that folder while a mod is on. Library transfer does not include it.
+
+Only add mods you trust. They can run code inside the game, and some online games ban players who use them.
 
 ## Move to another PC
 

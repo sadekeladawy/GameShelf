@@ -139,7 +139,10 @@ public sealed record ControllerBatteryInfo(
     bool IsConnected,
     int SlotIndex,
     ControllerBatteryLevel Level,
-    string DisplayText);
+    string DisplayText)
+{
+    public bool IsPlayStation { get; init; }
+}
 
 public sealed class GamepadInputEventArgs : EventArgs
 {

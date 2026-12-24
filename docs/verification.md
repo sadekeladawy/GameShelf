@@ -1,4 +1,12 @@
-# Windows preview verification
+# Windows verification
+
+## 2.6.0
+
+All 173 tests ran on Windows 11 with the 2.6.0 source, and 172 passed the first time. The other one checks that a launched game keeps keyboard focus. It passed when its group was run again, as it did for 2.5.0.
+
+Physical PlayStation controllers have not been tested. Their input was checked with simulated reports. The build is unsigned.
+
+The rest of this page describes the 2.5.0 preview.
 
 ## Automated verification
 
@@ -8,7 +16,7 @@ The release suite passed 132 of 135 tests in a single serial run, including all 
 * A directly launched child process initially missed foreground focus. It passed on retry. Treat the two intermittent results as unresolved variability.
 * Windows denied registration of Ctrl + Alt + Shift + F11 with Win32 error 5 in both runs. Confirm shortcut registration in an interactive desktop session. The main window remains usable without that shortcut.
 
-Release compilation completed with zero warnings and errors using RunAnalyzers=false. That result covers compilation only. The dependency restore used NuGet. The ZIP contains native SQLite 3.55.0, confirmed by loading the published DLL and querying the database. The runtime is .NET 10.0.15. No developer API keys, application databases, build caches or private settings are included. [Compare the Windows ZIP checksum](SHA256SUMS.txt).
+Release compilation completed with zero warnings and errors using RunAnalyzers=false. That result covers compilation only. The dependency restore used NuGet. The ZIP contains native SQLite 3.55.0, confirmed by loading the published DLL and querying the database. The runtime is .NET 10.0.15. No developer API keys, application databases, build caches or private settings are included. [Compare the Windows ZIP checksum](https://github.com/sadekeladawy/GameShelf/releases/download/v2.5.0-preview.1/SHA256SUMS.txt).
 
 The new tests exercise a locked source, an incomplete pre-restore copy, rollback after a late replacement failure, simulated interruption, corruption, cross-game restore, legitimate empty files, changes to larger saves, duplicate store installs, missing and delayed URI processes, profiles and transfers, DPAPI migration, SQLite version, time ranking, Steam manifests, launch method selection, progress and unavailable tray fallback.
 

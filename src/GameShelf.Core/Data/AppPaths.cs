@@ -14,6 +14,8 @@ public sealed class AppPaths
     public string SaveVaultDirectory { get; }
     public string WikiImagesDirectory { get; }
     public string LogsDirectory { get; }
+    /// <summary>Shared by every profile, because profiles share the installed games that mods change.</summary>
+    public string ModsDirectory { get; }
 
     public AppPaths(string? overrideDataDirectory = null)
     {
@@ -36,6 +38,7 @@ public sealed class AppPaths
         // v2.1.0 Personal Game Wiki pinned images/maps (permanent user data, never wiped on cache clear)
         WikiImagesDirectory = Path.Combine(DataDirectory, "wiki");
         LogsDirectory = Path.Combine(DataDirectory, "logs");
+        ModsDirectory = Path.Combine(string.IsNullOrWhiteSpace(overrideDataDirectory) ? LocalProfiles.Root : DataDirectory, "mods");
     }
 
     public string ResolveSaveVaultRoot(string? customRootPath) =>

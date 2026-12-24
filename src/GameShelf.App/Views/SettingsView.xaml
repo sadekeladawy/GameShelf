@@ -15,7 +15,7 @@
         </Grid>
         <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <!-- Bottom margin 120px ensures all cards scroll cleanly above the floating bottom dock -->
-        <StackPanel x:Name="Sections" MaxWidth="820" HorizontalAlignment="Center" Margin="32,8,32,24">
+        <StackPanel x:Name="Sections" MaxWidth="820" HorizontalAlignment="Center" Margin="32,8,32,120">
 
             <!-- Minimal Top Heading -->
             <StackPanel Margin="0,0,0,24">
@@ -31,7 +31,7 @@
             </StackPanel>
 
             <!-- 1. APPEARANCE (Mica / Acrylic + Accent Color + Card Size) -->
-            <TextBlock Text="Library tools" FontSize="13" Foreground="{DynamicResource TextSecondaryBrush}" Margin="4,0,0,8"/>
+            <TextBlock Text="Library tools" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12"/>
             <controls:GlassCard Margin="0,0,0,20">
                 <StackPanel>
                     <TextBlock x:Name="ProfileName" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
@@ -43,11 +43,7 @@
                     </WrapPanel>
                 </StackPanel>
             </controls:GlassCard>
-            <TextBlock Text="Appearance"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Appearance" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <!-- Window Material -->
@@ -97,7 +93,7 @@
                                     Value="{Binding TransparencyPercent, Mode=TwoWay}" />
                             <TextBlock Grid.Column="1"
                                        Text="{Binding TransparencyLabel}"
-                                       FontFamily="{StaticResource MonoFontFamily}"
+                                       FontFamily="{StaticResource NumberFontFamily}"
                                        Typography.NumeralAlignment="Tabular"
                                        FontSize="12"
                                        FontWeight="SemiBold"
@@ -148,7 +144,7 @@
                                     Value="{Binding AmbientIntensityPercent, Mode=TwoWay}" />
                             <TextBlock Grid.Column="1"
                                        Text="{Binding AmbientIntensityLabel}"
-                                       FontFamily="{StaticResource MonoFontFamily}"
+                                       FontFamily="{StaticResource NumberFontFamily}"
                                        Typography.NumeralAlignment="Tabular"
                                        FontSize="12"
                                        FontWeight="SemiBold"
@@ -337,11 +333,7 @@
             </controls:GlassCard>
 
             <!-- 2. QUICK LAUNCH & SYSTEM TRAY -->
-            <TextBlock Text="Quick launch &amp; system tray"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Quick launch &amp; system tray" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -382,11 +374,7 @@
             </controls:GlassCard>
 
             <!-- 3. COLLECTIONS & PLAYTIME STATS -->
-            <TextBlock Text="Collections &amp; playtime stats"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Collections &amp; playtime stats" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -423,11 +411,7 @@
             </controls:GlassCard>
 
             <!-- 3a. IMPORT PLAYTIME -->
-            <TextBlock Text="Import playtime"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Import playtime" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard x:Name="ImportPlaytimeCard" Margin="0,0,0,24">
                 <StackPanel>
                     <TextBlock Text="Read-only local import from launchers and Windows history. Imported time stays separate from GameShelf sessions."
@@ -720,11 +704,7 @@
             </controls:GlassCard>
 
             <!-- 3b. RESUME NOTES ("WHERE WAS I?") -->
-            <TextBlock Text="Resume notes"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Resume notes" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -781,11 +761,7 @@
             </controls:GlassCard>
 
             <!-- 3c. I HAVE TIME -->
-            <TextBlock Text="I have time"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="I have time" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}" Content="Strict time limit · skip games estimated above my time" IsChecked="{Binding StrictTimeLimit}" Margin="0,0,0,12"/>
@@ -871,11 +847,7 @@
             </controls:GlassCard>
 
             <!-- 3d. PLAY BUDGET (GENTLE WEEKLY LIMIT) -->
-            <TextBlock Text="Play budget"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Play budget" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -910,7 +882,7 @@
                                         Value="{Binding PlayBudgetWeeklyHours, Mode=TwoWay}" />
                                 <TextBlock Grid.Column="1"
                                            Text="{Binding PlayBudgetWeeklyHoursLabel}"
-                                           FontFamily="{StaticResource MonoFontFamily}"
+                                           FontFamily="{StaticResource NumberFontFamily}"
                                            Typography.NumeralAlignment="Tabular"
                                            FontSize="12"
                                            FontWeight="SemiBold"
@@ -981,11 +953,7 @@
             </controls:GlassCard>
 
             <!-- 3e. CRASH DOCTOR & SESSION HEALTH PULSE -->
-            <TextBlock Text="Crash doctor &amp; session health"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Crash doctor &amp; session health" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1013,11 +981,7 @@
             </controls:GlassCard>
 
             <!-- 4. AUTOMATIC SCANNING & DETECTED LAUNCHERS -->
-            <TextBlock Text="Automatic scanning &amp; launchers"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Automatic scanning &amp; launchers" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1084,11 +1048,7 @@
             </controls:GlassCard>
 
             <!-- 3. SCANNED & EXCLUDED FOLDERS -->
-            <TextBlock Text="Discovery sources &amp; folders"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Discovery sources &amp; folders" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <TextBlock Text="Enabled detectors" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,12" />
@@ -1200,11 +1160,7 @@
             </controls:GlassCard>
 
             <!-- 4. ARTWORK -->
-            <TextBlock Text="Artwork"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Artwork" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1267,11 +1223,7 @@
             </controls:GlassCard>
 
             <!-- 5. LAUNCHING -->
-            <TextBlock Text="Launching"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Launching" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <!-- LAUNCHING -->
@@ -1304,11 +1256,7 @@
             </controls:GlassCard>
 
             <!-- 5a. v2.2.0 FOCUS SWEEP (SMART BACKGROUND APP SWEEPER) -->
-            <TextBlock Text="Focus sweep"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Focus sweep" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard x:Name="FocusSweepSettingsCard" Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1596,7 +1544,7 @@
                                                                 Margin="0,0,8,0"
                                                                 VerticalAlignment="Center">
                                                             <TextBlock Text="{Binding RamText}"
-                                                                       FontFamily="{StaticResource MonoFontFamily}"
+                                                                       FontFamily="{StaticResource NumberFontFamily}"
                                                                        Typography.NumeralAlignment="Tabular"
                                                                        FontSize="11"
                                                                        FontWeight="Medium"
@@ -1708,11 +1656,7 @@
             </controls:GlassCard>
 
             <!-- 5b. v2.0.0 SAVE VAULT ("TIME MACHINE") -->
-            <TextBlock Text="Save vault"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Save vault" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1773,15 +1717,11 @@
             </controls:GlassCard>
 
             <!-- 5c. v2.0.0 COUCH MODE & LIVING SHELF (ALL OPTIONAL / LOW-RESOURCE) -->
-            <TextBlock Text="Controller &amp; living shelf"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Controller &amp; living shelf" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
-                              Content="Enable XInput controller navigation (foreground only — 0% CPU in tray or in-game)"
+                              Content="Navigate with a controller (Xbox, DualShock 4 or DualSense)"
                               IsChecked="{Binding EnableControllerNavigation}"
                               Margin="0,0,0,10" />
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1803,7 +1743,7 @@
                         </Grid.ColumnDefinitions>
                         <TextBlock Text="Max volume" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,12,0" />
                         <Slider Grid.Column="1" Minimum="5" Maximum="100" Value="{Binding ThemeAudioMaxVolumePercent, Mode=TwoWay}" VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="2" Text="{Binding ThemeAudioVolumeLabel}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding ThemeAudioVolumeLabel}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                     </Grid>
 
                     <Border Height="1" Background="{DynamicResource GlassDividerBrush}" Margin="0,0,0,14" />
@@ -1826,11 +1766,7 @@
             </controls:GlassCard>
 
             <!-- 5b. COMPANION WIKI & WELCOME BACK -->
-            <TextBlock Text="Companion wiki &amp; welcome back"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Companion wiki &amp; welcome back" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1877,7 +1813,7 @@
                                 Padding="10,4"
                                 VerticalAlignment="Center">
                             <TextBlock Text="{Binding CompanionPopoutHotkeyLabel}"
-                                       FontFamily="{StaticResource MonoFontFamily}"
+                                       FontFamily="{StaticResource NumberFontFamily}"
                                        FontSize="12"
                                        FontWeight="Medium"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
@@ -1887,11 +1823,7 @@
             </controls:GlassCard>
 
             <!-- 5c. LAN PHONE COMPANION (QR REMOTE & AUTOMATIC LIVE SECOND SCREEN) -->
-            <TextBlock Text="Phone companion"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Phone companion" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard x:Name="PhoneCompanionSettingsCard" Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -1992,7 +1924,7 @@
                                                 CornerRadius="8"
                                                 Padding="10,4">
                                             <TextBlock Text="{Binding PhoneCompanionPinDisplay}"
-                                                       FontFamily="{StaticResource MonoFontFamily}"
+                                                       FontFamily="{StaticResource NumberFontFamily}"
                                                        Typography.NumeralAlignment="Tabular"
                                                        FontSize="14.5"
                                                        FontWeight="SemiBold"
@@ -2028,11 +1960,7 @@
             </controls:GlassCard>
 
             <!-- 6. ADVANCED -->
-            <TextBlock Text="Advanced"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Advanced" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard Margin="0,0,0,24">
                 <StackPanel>
                     <CheckBox Style="{StaticResource ToggleSwitchStyle}"
@@ -2097,11 +2025,7 @@
             </controls:GlassCard>
 
             <!-- 7. STORAGE & ABOUT -->
-            <TextBlock Text="Storage &amp; about"
-                       FontSize="12"
-                       FontWeight="Medium"
-                       Foreground="{DynamicResource TextMutedBrush}"
-                       Margin="4,0,0,8" />
+            <TextBlock Text="Storage &amp; about" Style="{StaticResource SectionHeadingStyle}" Margin="4,0,0,12" />
             <controls:GlassCard>
                 <StackPanel>
                     <Grid Margin="0,0,0,16">
@@ -2134,7 +2058,7 @@
                             <TextBlock Text="Local artwork cache" FontSize="14" FontWeight="SemiBold" />
                             <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0">
                                 <Run Text="Currently using " />
-                                <Run Text="{Binding CacheSizeText, Mode=OneWay}" FontFamily="{StaticResource MonoFontFamily}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                                <Run Text="{Binding CacheSizeText, Mode=OneWay}" FontFamily="{StaticResource NumberFontFamily}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                             </TextBlock>
                         </StackPanel>
                         <Button Grid.Column="1"
@@ -2157,7 +2081,7 @@
                         <TextBlock Text="GameShelf" FontFamily="{StaticResource DisplayFontFamily}" FontSize="15" FontWeight="SemiBold" />
                         <TextBlock FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0">
                             <Run Text="Version " />
-                            <Run Text="{Binding AppVersion, Mode=OneWay}" FontFamily="{StaticResource MonoFontFamily}" />
+                            <Run Text="{Binding AppVersion, Mode=OneWay}" FontFamily="{StaticResource NumberFontFamily}" />
                             <Run Text="  ·  " />
                             <Run Text="{Binding RuntimeInfo, Mode=OneWay}" />
                         </TextBlock>
@@ -2165,6 +2089,27 @@
                                    FontSize="12"
                                    Foreground="{DynamicResource TextMutedBrush}"
                                    Margin="0,4,0,0" />
+                        <CheckBox Style="{StaticResource ToggleSwitchStyle}"
+                                  Content="Check GitHub for new versions once a day"
+                                  IsChecked="{Binding CheckForUpdates}"
+                                  Margin="0,16,0,12" />
+                        <WrapPanel>
+                            <Button Content="Check for updates"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,8,0"
+                                    IsEnabled="{Binding IsCheckingForUpdates, Converter={StaticResource InverseBool}}"
+                                    Command="{Binding CheckForUpdatesNowCommand}" />
+                            <Button Content="View release"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Margin="0,0,8,0"
+                                    Visibility="{Binding HasUpdate, Converter={StaticResource BoolToVisibility}}"
+                                    Command="{Binding OpenUpdateCommand}" />
+                            <TextBlock Text="{Binding UpdateStatus}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="4,0,0,0" />
+                        </WrapPanel>
                     </StackPanel>
                 </StackPanel>
             </controls:GlassCard>

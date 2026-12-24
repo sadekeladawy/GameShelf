@@ -17,6 +17,7 @@ public interface IDialogService
     string? PickSaveCsvPath(string defaultFileName = "GameShelf_playtime.csv");
     string? PickSaveMarkdownPath(string defaultFileName = "GameShelf_journal.md");
     string? PickSavePngPath(string defaultFileName = "GameShelf_Wrapped.png") => null;
+    string? PickModArchive() => null;
     string? PickAudioFile(string title = "Select Theme Audio") => null;
     GameCollection? ShowCollectionEditorDialog(GameCollection? existing, Func<string, bool> isDuplicateName, bool canPinToHome);
     IReadOnlyList<string>? ShowCollectionGamePickerDialog(string collectionName, IReadOnlyList<Game> allGames, IReadOnlySet<string> alreadyInCollection);

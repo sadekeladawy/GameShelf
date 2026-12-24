@@ -83,6 +83,11 @@ public sealed partial class MainViewModel
                 return failure;
             }
             if (IsSaveVaultBusy) return LaunchResult.Fail("Wait for Save Vault to finish.");
+            if (IsModsBusy)
+            {
+                ShowToast("Wait for the mod change to finish, then play");
+                return LaunchResult.Fail("Wait for the mod change to finish.");
+            }
             return await LaunchPreparedAsync(card, launchSource, pathLabel);
         }
         finally { _starting.Remove(card.Id); }

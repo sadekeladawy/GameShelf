@@ -168,6 +168,18 @@ public sealed class WpfDialogService : IDialogService
         return sfd.ShowDialog(OwnerWindow) == true ? sfd.FileName : null;
     }
 
+    public string? PickModArchive()
+    {
+        var ofd = new OpenFileDialog
+        {
+            Title = "Add a mod",
+            Filter = "Mod archives (*.zip)|*.zip",
+            CheckFileExists = true
+        };
+
+        return ofd.ShowDialog(OwnerWindow) == true ? ofd.FileName : null;
+    }
+
     public string? PickAudioFile(string title = "Select Theme Audio")
     {
         var ofd = new OpenFileDialog

@@ -17,4 +17,6 @@ To build a self-contained Windows folder, run the following from the solution ro
 dotnet publish src/GameShelf.App/GameShelf.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -p:DebugSymbols=false -o publish/standalone
 ~~~
 
+To build the installer, install [Inno Setup 6](https://jrsoftware.org/isinfo.php) and run `ISCC installer\GameShelf.iss`. The result is `dist\GameShelf-Setup.exe`. Pushing a `v*` tag makes GitHub build the same installer and publish it, see [release.yml](../.github/workflows/release.yml).
+
 For a distribution build, keep Secrets.local.json absent. A local direct-provider build can embed developer credentials. Use the optional proxy for shared secrets. The supplied preview contains no local secrets file. See [the architecture notes](../ARCHITECTURE.md) for the design and [the test report](verification.md) for verification and release checks.

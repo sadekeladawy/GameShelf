@@ -557,11 +557,11 @@ public partial class MainWindow : Window
                     else if (_viewModel.IsDetailsOpen) _viewModel.CloseDetailsCommand.Execute(null);
                     break;
                 case GamepadAction.PrevTabLB:
-                    if (_viewModel.IsDetailsOpen) _viewModel.DetailsTab = (_viewModel.DetailsTab + 3) % 4;
+                    if (_viewModel.IsDetailsOpen) _viewModel.DetailsTab = (_viewModel.DetailsTab + MainViewModel.DetailsTabCount - 1) % MainViewModel.DetailsTabCount;
                     else CycleMainNavSection(-1);
                     break;
                 case GamepadAction.NextTabRB:
-                    if (_viewModel.IsDetailsOpen) _viewModel.DetailsTab = (_viewModel.DetailsTab + 1) % 4;
+                    if (_viewModel.IsDetailsOpen) _viewModel.DetailsTab = (_viewModel.DetailsTab + 1) % MainViewModel.DetailsTabCount;
                     else CycleMainNavSection(+1);
                     break;
             }

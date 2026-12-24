@@ -1,6 +1,6 @@
 ; GameShelf Windows Installer Script (Inno Setup 6)
 #define MyAppName "GameShelf"
-#define MyAppVersion "2.5.0"
+#define MyAppVersion "2.6.0"
 #define MyAppPublisher "GameShelf"
 #define MyAppExeName "GameShelf.exe"
 #ifndef PublishDir
@@ -23,7 +23,8 @@ PrivilegesRequiredOverridesAllowed=commandline dialog
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist
-OutputBaseFilename=GameShelf-Setup-{#MyAppVersion}-win-x64
+; No version in the name, so the README can link to releases/latest/download/GameShelf-Setup.exe
+OutputBaseFilename=GameShelf-Setup
 SetupIconFile=..\src\GameShelf.App\Assets\GameShelf.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UninstallDisplayName={#MyAppName}
@@ -43,6 +44,8 @@ Name: "startup"; Description: "Launch GameShelf at Windows startup (minimized to
 
 [Files]
 Source: "{#PublishDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "Notices\*"; DestDir: "{app}\Notices"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "GameShelf"; ValueData: """{app}\{#MyAppExeName}"" --minimized"; Flags: uninsdeletevalue; Tasks: startup

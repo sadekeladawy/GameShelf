@@ -179,9 +179,9 @@ public partial class App : Application
         base.OnExit(e);
     }
 
-    private static void ConfigureServices(IServiceCollection services)
+    internal static void ConfigureServices(IServiceCollection services, AppPaths? paths = null)
     {
-        var paths = new AppPaths();
+        paths ??= new AppPaths();
         paths.EnsureDirectoriesExist();
 
         services.AddSingleton(paths);
@@ -252,6 +252,8 @@ public partial class App : Application
         services.AddSingleton<ISaveVaultService>(sp => new SaveVaultService(
             sp.GetRequiredService<AppPaths>(),
             sp.GetRequiredService<IGameRepository>()));
+        services.AddSingleton<IModManagerService, ModManagerService>();
+        services.AddSingleton<IUpdateService>(sp => new UpdateService(sp.GetRequiredService<IGameRepository>()));
         services.AddSingleton<IGameWikiService>(sp => new GameWikiService(
             sp.GetRequiredService<IGameRepository>(),
             sp.GetRequiredService<AppPaths>()));

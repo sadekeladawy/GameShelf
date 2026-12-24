@@ -103,6 +103,21 @@ public sealed partial class CouchModeViewModel : ObservableObject
     [ObservableProperty] private string _batteryText = string.Empty;
     [ObservableProperty] private double _batteryFraction = 1.0;
     [ObservableProperty] private bool _isControllerConnected;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(LeftBumperLabel), nameof(RightBumperLabel))]
+    private bool _isPlayStationController;
+    public string LeftBumperLabel => IsPlayStationController ? "L1" : "LB";
+    public string RightBumperLabel => IsPlayStationController ? "R1" : "RB";
+    partial void OnIsPlayStationControllerChanged(bool value) => RebuildPromptHints();
+
+    private string Glyph(string xbox) => !IsPlayStationController ? xbox : xbox switch
+    {
+        "A" => "\u2715",
+        "B" => "\u25CB",
+        "X" => "\u2610",
+        "Y" => "\u25B3",
+        _ => xbox
+    };
     [ObservableProperty] private bool _isTopBarFocused;
 
     // v2.1.0 Overlays: X Quick Actions & Wiki, Y Time & Roulette
@@ -205,6 +220,7 @@ public sealed partial class CouchModeViewModel : ObservableObject
     public void UpdateBattery(ControllerBatteryInfo info)
     {
         IsControllerConnected = info.IsConnected;
+        IsPlayStationController = info is { IsConnected: true, IsPlayStation: true };
         BatteryText = info.IsConnected ? info.DisplayText : string.Empty;
         BatteryFraction = info.Level switch
         {
@@ -864,22 +880,22 @@ public sealed partial class CouchModeViewModel : ObservableObject
         switch (OverlayMode)
         {
             case CouchOverlayMode.QuickActions:
-                ActivePrompts.Add(new("A", "Select", IsPrimary: true));
+                ActivePrompts.Add(new(Glyph("A"), "Select", IsPrimary: true));
                 ActivePrompts.Add(new("▲▼", "Move", IsCapsule: true));
-                ActivePrompts.Add(new("B", "Close"));
+                ActivePrompts.Add(new(Glyph("B"), "Close"));
                 break;
 
             case CouchOverlayMode.WikiChecklist:
-                ActivePrompts.Add(new("A", "Toggle item", IsPrimary: true));
+                ActivePrompts.Add(new(Glyph("A"), "Toggle item", IsPrimary: true));
                 ActivePrompts.Add(new("▲▼", "Navigate", IsCapsule: true));
-                ActivePrompts.Add(new("B", "Back"));
+                ActivePrompts.Add(new(Glyph("B"), "Back"));
                 break;
 
             case CouchOverlayMode.TimeAndRoulette:
-                ActivePrompts.Add(new("A", "Pick / Spin", IsPrimary: true));
+                ActivePrompts.Add(new(Glyph("A"), "Pick / Spin", IsPrimary: true));
                 ActivePrompts.Add(new("◀▶", "Choose", IsCapsule: true));
                 ActivePrompts.Add(new("▲▼", "Row", IsCapsule: true));
-                ActivePrompts.Add(new("B", "Close"));
+                ActivePrompts.Add(new(Glyph("B"), "Close"));
                 break;
 
             default:
@@ -887,15 +903,15 @@ public sealed partial class CouchModeViewModel : ObservableObject
                 {
                     ActivePrompts.Add(new("◀▶", "Switch Tab", IsCapsule: true));
                     ActivePrompts.Add(new("▼", "Games", IsPrimary: true));
-                    ActivePrompts.Add(new("B", "Back"));
+                    ActivePrompts.Add(new(Glyph("B"), "Back"));
                 }
                 else
                 {
-                    ActivePrompts.Add(new("A", "Play", IsPrimary: true));
-                    ActivePrompts.Add(new("X", "Actions"));
-                    ActivePrompts.Add(new("Y", "Pick for Me"));
-                    ActivePrompts.Add(new("LB / RB", "Category", IsCapsule: true));
-                    ActivePrompts.Add(new("B", "Exit"));
+                    ActivePrompts.Add(new(Glyph("A"), "Play", IsPrimary: true));
+                    ActivePrompts.Add(new(Glyph("X"), "Actions"));
+                    ActivePrompts.Add(new(Glyph("Y"), "Pick for Me"));
+                    ActivePrompts.Add(new($"{LeftBumperLabel} / {RightBumperLabel}", "Category", IsCapsule: true));
+                    ActivePrompts.Add(new(Glyph("B"), "Exit"));
                 }
                 break;
         }

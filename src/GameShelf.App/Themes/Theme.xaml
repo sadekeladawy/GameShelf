@@ -5,6 +5,8 @@
     <!-- ==================== TYPOGRAPHY (Segoe UI Variable + Cascadia Mono for tabular figures) ==================== -->
     <FontFamily x:Key="AppFontFamily">Segoe UI Variable Text, Segoe UI, Arial</FontFamily>
     <FontFamily x:Key="DisplayFontFamily">Segoe UI Variable Display, Segoe UI Variable Text, Segoe UI</FontFamily>
+    <!-- Segoe UI Variable has its own fixed-width digits, so figures line up without a typewriter font -->
+    <FontFamily x:Key="NumberFontFamily">Segoe UI Variable Text, Segoe UI, Arial</FontFamily>
     <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Courier New</FontFamily>
     <FontFamily x:Key="IconFontFamily">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
 
@@ -93,7 +95,22 @@
     <SolidColorBrush x:Key="GlassToastBackgroundBrush" Color="#EC1A1A1D" />
     <SolidColorBrush x:Key="GlassScrimBrush" Color="#7609090B" />
     <SolidColorBrush x:Key="CardHoverScrimBrush" Color="#560B0B0D" />
-    <SolidColorBrush x:Key="HeroArtScrimBrush" Color="#82101013" />
+    <!-- Dark behind the text, clear over the artwork -->
+    <LinearGradientBrush x:Key="HeroArtScrimBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#F0121214" Offset="0" />
+        <GradientStop Color="#C4121214" Offset="0.45" />
+        <GradientStop Color="#1A121214" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="DetailsArtScrimBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#33121214" Offset="0" />
+        <GradientStop Color="#D9121214" Offset="1" />
+    </LinearGradientBrush>
+    <!-- Content fades out behind the floating dock instead of being cut off above it -->
+    <LinearGradientBrush x:Key="DockFadeBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#00141416" Offset="0" />
+        <GradientStop Color="#D0141416" Offset="0.55" />
+        <GradientStop Color="#F4141416" Offset="1" />
+    </LinearGradientBrush>
     <SolidColorBrush x:Key="BadgeDarkBackingBrush" Color="#CC141417" />
 
     <!-- ==================== QUIET HAIRLINE BORDERS (7-12% white opacity) ==================== -->

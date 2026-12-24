@@ -124,7 +124,7 @@
                         </TextBlock.Style>
                     </TextBlock>
                     <TextBlock Text="{Binding Count}"
-                               FontFamily="{DynamicResource MonoFontFamily}"
+                               FontFamily="{DynamicResource NumberFontFamily}"
                                FontSize="11"
                                Typography.NumeralAlignment="Tabular"
                                Foreground="{DynamicResource TextMutedBrush}"
@@ -737,7 +737,7 @@
             <!-- ==================== MAIN BODY AREA (BELOW TITLE BAR) ==================== -->
             <Grid Grid.Row="1" Background="Transparent">
                 <!-- Animated Page Transition Container (GPU Opacity + TranslateY only) -->
-                <Grid Margin="0,0,0,86" x:Name="PageContentHost" Background="Transparent">
+                <Grid x:Name="PageContentHost" Background="Transparent">
                     <Grid.RenderTransform>
                         <TranslateTransform x:Name="PageSlideTransform" Y="0" />
                     </Grid.RenderTransform>
@@ -761,7 +761,7 @@
                                     ItemHeight="{Binding DataContext.CardHeight, RelativeSource={RelativeSource AncestorType=Window}}"
                                     FooterHeight="{Binding DataContext.CardFooterHeight, RelativeSource={RelativeSource AncestorType=Window}}"
                                     TopPadding="{Binding GridHeaderHeight, RelativeSource={RelativeSource AncestorType=Window}}"
-                                    BottomPadding="24" />
+                                    BottomPadding="112" />
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
                     </ListBox>
@@ -1104,12 +1104,24 @@
                                                    VerticalAlignment="Bottom"
                                                    Margin="16,0,16,88" />
 
+                <!-- 4c3. NEW VERSION NOTICE (ABOVE DOCK) -->
+                <controls:UpdatePill Panel.ZIndex="43"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Bottom"
+                                     Margin="16,0,16,88" />
+
                 <!-- 4d. CRASH DOCTOR GLASS CARD (ABOVE DOCK) -->
                 <controls:CrashDoctorCard x:Name="CrashDoctorCardControl"
                                           Panel.ZIndex="49"
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Bottom"
                                           Margin="16,0,16,88" />
+
+                <Rectangle Panel.ZIndex="40"
+                           Height="124"
+                           VerticalAlignment="Bottom"
+                           Fill="{DynamicResource DockFadeBrush}"
+                           IsHitTestVisible="False" />
 
                 <!-- 5. FLOATING BOTTOM GLASS DOCK WITH SLIDING ACTIVE INDICATOR PILL -->
                 <Border x:Name="FloatingDock"
@@ -1124,7 +1136,7 @@
                         Effect="{StaticResource DockSoftShadow}"
                         SnapsToDevicePixels="True"
                         UseLayoutRounding="True">
-                    <Border CornerRadius="19"
+                    <Border CornerRadius="15"
                             Background="{DynamicResource GlassDockSheenBrush}"
                             Padding="8,6">
                         <Grid x:Name="DockItemsHost" SizeChanged="OnDockItemsSizeChanged">
@@ -1134,7 +1146,7 @@
                                     VerticalAlignment="Center"
                                     Width="44"
                                     Height="44"
-                                    CornerRadius="22"
+                                    CornerRadius="12"
                                     Background="{DynamicResource AccentSubtleBrush}"
                                     IsHitTestVisible="False">
                                 <Border.RenderTransform>
@@ -1277,7 +1289,7 @@
                         <Border.RenderTransform>
                             <TranslateTransform x:Name="DetailsSlideTransform" X="48" />
                         </Border.RenderTransform>
-                        <views:GameDetailsPanel controls:RoundedClip.Radius="19" />
+                        <views:GameDetailsPanel controls:RoundedClip.Radius="15" />
                     </Border>
                 </Grid>
 

@@ -118,7 +118,7 @@
                                        Foreground="{DynamicResource TextMutedBrush}" />
                             <StackPanel Orientation="Horizontal" Margin="0,4,0,0" VerticalAlignment="Center">
                                 <TextBlock Text="{Binding BudgetSummaryText}"
-                                           FontFamily="{StaticResource MonoFontFamily}"
+                                           FontFamily="{StaticResource NumberFontFamily}"
                                            Typography.NumeralAlignment="Tabular"
                                            FontSize="18"
                                            FontWeight="SemiBold"
@@ -143,7 +143,7 @@
                                 CornerRadius="8"
                                 Padding="10,4">
                             <TextBlock Text="{Binding BudgetPercentText}"
-                                       FontFamily="{StaticResource MonoFontFamily}"
+                                       FontFamily="{StaticResource NumberFontFamily}"
                                        Typography.NumeralAlignment="Tabular"
                                        FontSize="12.5"
                                        FontWeight="SemiBold"
@@ -237,7 +237,7 @@
                     <controls:GlassCard Grid.Row="0" Grid.Column="0" Padding="20,16">
                         <StackPanel>
                             <TextBlock Text="Total time played" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                            <TextBlock Text="{Binding TotalTimeText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding TotalTimeText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,8,0,0" />
                             <TextBlock Text="{Binding ImportedPlaytimeNote}"
                                        FontSize="11.5"
                                        Foreground="{DynamicResource TextMutedBrush}"
@@ -249,35 +249,35 @@
                     <controls:GlassCard Grid.Row="0" Grid.Column="2" Padding="20,16">
                         <StackPanel>
                             <TextBlock Text="Games played" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                            <TextBlock Text="{Binding GamesPlayedText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding GamesPlayedText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
                         </StackPanel>
                     </controls:GlassCard>
 
                     <controls:GlassCard Grid.Row="0" Grid.Column="4" Padding="20,16">
                         <StackPanel>
                             <TextBlock Text="Sessions" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                            <TextBlock Text="{Binding SessionsCountText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding SessionsCountText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
                         </StackPanel>
                     </controls:GlassCard>
 
                     <controls:GlassCard Grid.Row="2" Grid.Column="0" Padding="20,16">
                         <StackPanel>
                             <TextBlock Text="Longest session" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                            <TextBlock Text="{Binding LongestSessionText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding LongestSessionText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
                         </StackPanel>
                     </controls:GlassCard>
 
                     <controls:GlassCard Grid.Row="2" Grid.Column="2" Padding="20,16">
                         <StackPanel>
                             <TextBlock Text="Average session" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                            <TextBlock Text="{Binding AverageSessionText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding AverageSessionText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
                         </StackPanel>
                     </controls:GlassCard>
 
                     <controls:GlassCard Grid.Row="2" Grid.Column="4" Padding="20,16">
                         <StackPanel>
                             <TextBlock Text="Current streak" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                            <TextBlock Text="{Binding CurrentStreakText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding CurrentStreakText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
                         </StackPanel>
                     </controls:GlassCard>
                 </Grid>
@@ -304,9 +304,9 @@
 
                             <!-- Y-axis subtle labels -->
                             <Grid Grid.Column="0" Height="138" VerticalAlignment="Top">
-                                <TextBlock Text="{Binding MaxScaleLabel}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Top" />
-                                <TextBlock Text="{Binding MidScaleLabel}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
-                                <TextBlock Text="0" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Bottom" />
+                                <TextBlock Text="{Binding MaxScaleLabel}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Top" />
+                                <TextBlock Text="{Binding MidScaleLabel}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                <TextBlock Text="0" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="10.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Bottom" />
                             </Grid>
 
                             <!-- Gridlines + Animated Bar Columns -->
@@ -435,7 +435,7 @@
 
                                                 <TextBlock Grid.Column="0"
                                                            Text="{Binding Rank}"
-                                                           FontFamily="{StaticResource MonoFontFamily}"
+                                                           FontFamily="{StaticResource NumberFontFamily}"
                                                            Typography.NumeralAlignment="Tabular"
                                                            FontSize="11.5"
                                                            FontWeight="Medium"
@@ -473,7 +473,7 @@
                                                                    Margin="0,0,70,0" />
                                                         <TextBlock Text="{Binding DurationText}"
                                                                    HorizontalAlignment="Right"
-                                                                   FontFamily="{StaticResource MonoFontFamily}"
+                                                                   FontFamily="{StaticResource NumberFontFamily}"
                                                                    Typography.NumeralAlignment="Tabular"
                                                                    FontSize="11.5"
                                                                    FontWeight="Medium"
@@ -527,8 +527,8 @@
                                                     <TextBlock Text="{Binding Label}" FontSize="{DynamicResource FontSizeSecondary}" Foreground="{DynamicResource TextPrimaryBrush}" />
                                                 </StackPanel>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                                    <TextBlock Text="{Binding DurationText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0" />
-                                                    <TextBlock Text="{Binding PercentText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" MinWidth="36" TextAlignment="Right" />
+                                                    <TextBlock Text="{Binding DurationText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" FontWeight="Medium" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,8,0" />
+                                                    <TextBlock Text="{Binding PercentText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" MinWidth="36" TextAlignment="Right" />
                                                 </StackPanel>
                                             </Grid>
                                         </DataTemplate>
@@ -541,7 +541,7 @@
                             <StackPanel>
                                 <TextBlock Text="Time by collection"
                                            FontFamily="{StaticResource DisplayFontFamily}"
-                                           FontSize="{DynamicResource FontSizeSection}"
+                                           FontSize="16"
                                            FontWeight="SemiBold"
                                            Margin="0,0,0,12" />
 
@@ -561,7 +561,7 @@
                                                         <Ellipse Width="8" Height="8" Fill="{Binding ColorBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
                                                         <TextBlock Text="{Binding Label}" FontSize="12.5" FontWeight="Medium" />
                                                     </StackPanel>
-                                                    <TextBlock Text="{Binding DurationText}" HorizontalAlignment="Right" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                    <TextBlock Text="{Binding DurationText}" HorizontalAlignment="Right" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
                                                 </Grid>
                                                 <Grid Height="5">
                                                     <Border Background="{DynamicResource GlassBorderBrush}" CornerRadius="2.5" />
@@ -657,7 +657,7 @@
                                             <TextBlock Grid.Column="3"
                                                        Text="{Binding DurationText}"
                                                        VerticalAlignment="Center"
-                                                       FontFamily="{StaticResource MonoFontFamily}"
+                                                       FontFamily="{StaticResource NumberFontFamily}"
                                                        Typography.NumeralAlignment="Tabular"
                                                        FontSize="12.5"
                                                        FontWeight="SemiBold"
@@ -740,19 +740,19 @@
                                 <UniformGrid Columns="4" Margin="0,0,0,12">
                                     <StackPanel Margin="0,0,12,0">
                                         <TextBlock Text="Total time" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                                        <TextBlock Text="{Binding WrappedHoursText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding WrappedHoursText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,4,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,12,0">
                                         <TextBlock Text="Sessions" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                                        <TextBlock Text="{Binding WrappedSessionsText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding WrappedSessionsText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,12,0">
                                         <TextBlock Text="Longest streak" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                                        <TextBlock Text="{Binding WrappedStreakText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding WrappedStreakText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
                                     </StackPanel>
                                     <StackPanel>
                                         <TextBlock Text="Games beaten" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource TextMutedBrush}" />
-                                        <TextBlock Text="{Binding WrappedBeatenText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding WrappedBeatenText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
                                     </StackPanel>
                                 </UniformGrid>
 
@@ -772,9 +772,9 @@
                                                     BorderBrush="{DynamicResource GlassBorderBrush}"
                                                     BorderThickness="1">
                                                 <StackPanel>
-                                                    <TextBlock Text="{Binding Rank, StringFormat='#{0}'}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    <TextBlock Text="{Binding Rank, StringFormat='#{0}'}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" />
                                                     <TextBlock Text="{Binding Title}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
-                                                    <TextBlock Text="{Binding DurationText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
+                                                    <TextBlock Text="{Binding DurationText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0" />
                                                 </StackPanel>
                                             </Border>
                                         </DataTemplate>
@@ -872,8 +872,8 @@
                                         <Grid Margin="0,0,0,6">
                                             <TextBlock Text="{Binding HeaderText}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                                <TextBlock Text="{Binding GameShelfFootprintText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
-                                                <TextBlock Text="{Binding FreeSpaceText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                                <TextBlock Text="{Binding GameShelfFootprintText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" Margin="0,0,12,0" />
+                                                <TextBlock Text="{Binding FreeSpaceText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
                                             </StackPanel>
                                         </Grid>
                                         <Grid Height="8">
@@ -927,7 +927,7 @@
                                                 </StackPanel>
                                                 <TextBlock Text="{Binding StatusAndAgeText}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
                                             </StackPanel>
-                                            <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontFamily="{StaticResource MonoFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                                            <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontFamily="{StaticResource NumberFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" Margin="0,0,16,0" />
                                             <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
                                                 <Button Content="Folder" Style="{StaticResource GhostButtonStyle}" Padding="8,4" FontSize="11.5" Margin="0,0,4,0" Command="{Binding DataContext.OpenStorageFolderCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding GameId}" />
                                                 <Button Content="Uninstall" Style="{StaticResource SecondaryButtonStyle}" Padding="9,4" FontSize="11.5" Margin="0,0,4,0" ToolTip="Opens the game's official uninstaller" Command="{Binding DataContext.UninstallStorageGameCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding GameId}" />

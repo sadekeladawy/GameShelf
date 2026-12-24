@@ -1,4 +1,4 @@
-# GameShelf 2.5.0 architecture
+# GameShelf 2.6.0 architecture
 
 ## UI and orchestration
 
@@ -13,6 +13,14 @@ The initial home session cache covers 180 days. Statistics and game details quer
 GameDiscoveryOrchestrator resolves provider identities before heuristics. Launch preflight checks for duplicate starts, missing targets and busy saves. The pre-launch snapshot and GameRitualService run after those checks. Focus Sweep has a per-app allowlist in addition to existing protection rules.
 
 GameLauncherService distinguishes a pending URI from a running process. A confirmed process starts tracking and presence. A missing process produces a timeout event. MainViewModel.Sessions handles cleanup. WindowTrayService verifies tray availability before hiding. External tracking excludes pending and running games. Matching is heuristic for multi-process store clients.
+
+## Mods, updates and controllers
+
+ModManagerService keeps each mod in a store under mods, keyed by the installation folder and shared by all profiles. mods.json records the plan before the first game file changes, so an interrupted switch can be reversed. Originals are copied and hashed before replacement. When a mod is turned off, checksums decide whether a file is restored, removed or left alone. Paths that leave the game folder, linked folders and shared Windows folders are refused.
+
+UpdateService reads the public GitHub release list at most once a day and compares versions. It opens the release page in the browser and never downloads a build. Its state is one settings row, separate from AppSettings.
+
+XInputControllerService polls four XInput slots and one PlayStation slot while the window is in front and no game is running. PlayStationControllerReader reads HID input reports, writes nothing to the device and closes it when polling stops.
 
 ## Persistence and recovery
 

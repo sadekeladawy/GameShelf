@@ -86,6 +86,7 @@ public sealed partial class MainViewModel
     [ObservableProperty] private string? _currentTarget;
     private string TargetKey(GameCardViewModel g) => g.Id + (GameLauncherService.ResolveLaunchMethod(g.Model, _settingsService.Current) == LaunchMethod.DirectExecutable ? ":exe" : ":store");
     [ObservableProperty] private List<Target> _targets = [];
+    public const int DetailsTabCount = 5; // Overview, Journal, Saves, Launch, Mods
     [ObservableProperty] private int _detailsTab;
     [ObservableProperty] private string _progressText = "";
     [ObservableProperty] private string _milestones = "";

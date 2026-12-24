@@ -22,6 +22,24 @@ public interface IXInputReader
 {
     bool TryGetState(uint slotIndex, out XInputGamepadState state);
     ControllerBatteryInfo? TryGetBattery(uint slotIndex);
+    /// <summary>Lets go of any open device while GameShelf is not listening.</summary>
+    void Release() { }
+}
+
+/// <summary>Xbox-style pads in slots 0 to 3, then a PlayStation pad. Tools that make a PlayStation pad look like
+/// an Xbox one keep priority, so one button press never counts twice.</summary>
+internal sealed class ControllerReader(IXInputReader xinput) : IXInputReader
+{
+    public const uint PlayStationSlot = 4;
+    private readonly PlayStationControllerReader _playStation = new();
+
+    public bool TryGetState(uint slotIndex, out XInputGamepadState state) =>
+        slotIndex == PlayStationSlot ? _playStation.TryGetState(out state) : xinput.TryGetState(slotIndex, out state);
+
+    public ControllerBatteryInfo? TryGetBattery(uint slotIndex) =>
+        slotIndex == PlayStationSlot ? _playStation.TryGetBattery((int)slotIndex) : xinput.TryGetBattery(slotIndex);
+
+    public void Release() => _playStation.Release();
 }
 
 /// <summary>
@@ -56,7 +74,8 @@ public sealed class XInputControllerService : IXInputControllerService
     private readonly bool _useDispatcherTimer;
     private DispatcherTimer? _pollTimer;
 
-    private readonly ushort[] _prevButtons = new ushort[4];
+    private const uint SlotCount = 5; // Four XInput pads and one PlayStation pad.
+    private readonly ushort[] _prevButtons = new ushort[SlotCount];
     private GamepadAction _heldDirection = GamepadAction.None;
     private DateTime _nextRepeatUtc = DateTime.MaxValue;
     private DateTime _lastBatteryPollUtc = DateTime.MinValue;
@@ -78,7 +97,7 @@ public sealed class XInputControllerService : IXInputControllerService
         Func<DateTime>? utcNowProvider = null,
         bool useDispatcherTimer = true)
     {
-        _reader = reader ?? new NativeXInputReader();
+        _reader = reader ?? new ControllerReader(new NativeXInputReader());
         _utcNow = utcNowProvider ?? (() => DateTime.UtcNow);
         _useDispatcherTimer = useDispatcherTimer;
     }
@@ -114,7 +133,7 @@ public sealed class XInputControllerService : IXInputControllerService
     private void ProbeAndStartTimerIfConnected()
     {
         int foundSlot = -1;
-        for (uint slot = 0; slot < 4; slot++)
+        for (uint slot = 0; slot < SlotCount; slot++)
         {
             if (_reader.TryGetState(slot, out _))
             {
@@ -157,6 +176,7 @@ public sealed class XInputControllerService : IXInputControllerService
             _pollTimer.Stop();
             _pollTimer.Tick -= OnPollTick;
         }
+        _reader.Release();
         ResetInputState();
     }
 
@@ -186,19 +206,19 @@ public sealed class XInputControllerService : IXInputControllerService
         int connectedSlot = -1;
         XInputGamepadState activeState = default;
 
-        for (uint slot = 0; slot < 4; slot++)
+        // Stay with the pad in use. Asking about empty XInput slots every 40 ms is what makes idle polling expensive.
+        if (_activeSlot >= 0 && _reader.TryGetState((uint)_activeSlot, out var current))
         {
-            if (_reader.TryGetState(slot, out var state))
+            connectedSlot = _activeSlot;
+            activeState = current;
+        }
+        else
+        {
+            Array.Clear(_prevButtons);
+            for (uint slot = 0; slot < SlotCount && connectedSlot < 0; slot++)
             {
-                if (connectedSlot < 0)
-                {
-                    connectedSlot = (int)slot;
-                    activeState = state;
-                }
-            }
-            else
-            {
-                _prevButtons[slot] = 0;
+                if (!_reader.TryGetState(slot, out activeState)) continue;
+                connectedSlot = (int)slot;
             }
         }
 

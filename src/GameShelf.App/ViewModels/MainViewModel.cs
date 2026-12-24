@@ -453,8 +453,12 @@ public sealed partial class MainViewModel : ObservableObject, IMemoryHibernation
         IDiscordRpcService? discordRpcService = null,
         IGameWikiService? wikiService = null,
         ISessionHealthMonitorService? sessionHealthMonitor = null,
-        IPhoneCompanionServer? phoneCompanionServer = null)
+        IPhoneCompanionServer? phoneCompanionServer = null,
+        IModManagerService? modManager = null,
+        IUpdateService? updateService = null)
     {
+        _modManager = modManager ?? new ModManagerService(settingsViewModel.Paths);
+        _updateService = updateService;
         _repository = repository;
         _discoveryOrchestrator = discoveryOrchestrator;
         _watcherService = watcherService;
@@ -527,6 +531,8 @@ public sealed partial class MainViewModel : ObservableObject, IMemoryHibernation
         _gameMetaService.ServiceStatusChanged += OnGameMetaServiceStatusChanged;
 
         Settings.RescanRequested += (_, _) => _ = ScanGamesAsync();
+        Settings.CheckForUpdatesRequested += (_, _) => _ = CheckForUpdatesNowAsync();
+        Settings.OpenUpdateRequested += (_, _) => OpenUpdatePage();
         Settings.FetchMissingArtworkRequested += (_, _) => QueueMissingArtwork();
         Settings.RefreshAllArtworkRequested += (_, _) => RefreshAllArtwork();
         Settings.RegenerateCoversRequested += (_, _) => RegenerateAllGeneratedCovers();
@@ -584,6 +590,8 @@ public sealed partial class MainViewModel : ObservableObject, IMemoryHibernation
             await ReloadLibraryAsync();
             _externalGameTracker.ApplySettings(loadedSettings);
             await SyncPhoneCompanionServerAsync();
+
+            if (allowAutoScan) _ = WatchForUpdatesAsync();
 
             if (allowAutoScan && _allGames.Count > 0)
             {
@@ -2333,6 +2341,8 @@ public sealed partial class MainViewModel : ObservableObject, IMemoryHibernation
         _ = RefreshSelectedGameNotesAsync(value);
         _ = RefreshSelectedGameCrashReportsAsync(value);
         _ = RefreshSelectedGameSaveVaultAsync(value);
+        ModsStatus = "";
+        _ = RefreshSelectedGameModsAsync(value);
         _ = RefreshSelectedGameGalleryAsync(value);
         _ = RefreshSelectedGameWikiAsync(value);
         LoadSelectedGameRitualUi(value);
@@ -3289,6 +3299,8 @@ public sealed partial class MainViewModel : ObservableObject, IMemoryHibernation
         _externalGameTracker.ExternalGameEnded -= OnExternalGameEnded;
         _watcherService.Stop();
         _externalGameTracker.Stop();
+        _updateCts.Cancel();
+        _updateCts.Dispose();
         SafeCancelAndDispose(ref _scanCts);
         SafeCancelAndDispose(ref _searchDebounceCts);
         SafeCancelAndDispose(ref _toastCts);

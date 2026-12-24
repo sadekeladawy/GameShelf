@@ -271,7 +271,7 @@
                                         <!-- Playtime + Enter Play Cue -->
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding PlaytimeText}"
-                                                       FontFamily="{DynamicResource MonoFontFamily}"
+                                                       FontFamily="{DynamicResource NumberFontFamily}"
                                                        FontSize="11"
                                                        Typography.NumeralAlignment="Tabular"
                                                        Foreground="{DynamicResource TextMutedBrush}"

@@ -1,0 +1,11 @@
+GameShelf 2.6.0 for Windows x64
+
+The .NET and WPF runtime and the Microsoft .NET packages include Microsoft.Data.Sqlite.Core, System.Drawing.Common, System.Security.Cryptography.ProtectedData and Microsoft.Extensions.DependencyInjection. See the included .NET license and third-party notices. The package versions are recorded in GameShelf.deps.json.
+
+CommunityToolkit.Mvvm 8.4.0 and LiteDB 5.0.21 ship with their respective license files.
+
+SQLitePCLRaw 3.0.5 (core, bundle, configuration, and provider)
+Copyright 2014-2025 SourceGear, LLC. Licensed under the Apache License, Version 2.0. See Apache-2.0.txt.
+https://github.com/ericsink/SQLitePCL.raw
+
+SourceGear.sqlite3 3.55.0 provides the native build of SQLite. See the supplied SQLite notice.

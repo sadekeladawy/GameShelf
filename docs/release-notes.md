@@ -1,26 +1,16 @@
-## GameShelf 2.5.0 Preview 1
+**[Download GameShelf-Setup.exe](https://github.com/sadekeladawy/GameShelf/releases/download/v2.6.0/GameShelf-Setup.exe)** for Windows 10 or 11, 64-bit. Nothing else to install.
 
-Pick a session length, launch your preferred copy and keep a note for the next time you play.
+### New in 2.6.0
 
-### Download and run
+- **Mods.** Add a .zip or folder to a game and switch each mod on or off. GameShelf backs up every original file first and puts it back when you turn the mod off.
+- **PlayStation controllers.** DualShock 4 and DualSense work over USB or Bluetooth without Steam Input, and Couch Mode shows their button shapes.
+- **Update notices.** GameShelf checks GitHub once a day and tells you about a new version. It never installs anything by itself, and you can turn the check off.
+- **Cleaner design.** Clearer artwork, larger headings and a date picker that matches the dark theme.
 
-Download **GameShelf-2.5.0-win-x64.zip** from the assets below. Extract the whole folder and run `GameShelf.exe`. The Windows x64 runtime is included. The build is unsigned. The source archives are for developers.
+### Before you install
 
-> [!IMPORTANT]
-> Quit older versions, including the tray icon, and back up `%LOCALAPPDATA%\GameShelf` and any custom vault before opening this preview. The Default profile reuses the existing library.
+- The app is not signed, so Windows SmartScreen may warn you. Choose **More info → Run anyway** if you downloaded it from this page.
+- Upgrading from 2.5? Quit GameShelf from the tray first. Your library stays in `%LOCALAPPDATA%\GameShelf`. Keep a copy of that folder to be safe.
+- Physical PlayStation controllers have not been tested yet. If yours misbehaves, please [open an issue](https://github.com/sadekeladawy/GameShelf/issues/new/choose).
 
-### Try these first
-
-- Choose **40 min** on Home. Enable **Strict time limit** to exclude longer estimates.
-- Open a game’s **Journal** to leave a note. Use **Play via** to select a store or executable.
-- Create a snapshot under **Saves**. New backups are verified before older ones are pruned.
-- Open **Settings → Library health** to find a missing executable, artwork or an outdated backup.
-- Transfer a library to a new profile with optional verified snapshots. Check folder mappings before restoring.
-
-### Known limitations
-
-The serial Windows test run passed 132 of 135 tests. Foreground focus and idle CPU passed on retry. Windows denied the global shortcut test. Use the main window if a hotkey fails. Live store accounts, controller hardware, phone pairing and transfers between physical PCs still need verification.
-
-### Verify the Windows ZIP
-
-Run `Get-FileHash .\GameShelf-2.5.0-win-x64.zip -Algorithm SHA256` in PowerShell and compare the result with the attached `SHA256SUMS.txt`.
+Prefer no installer? Download the .zip, extract all of it and open `GameShelf.exe`. `SHA256SUMS.txt` lists the checksums of both files.

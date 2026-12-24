@@ -47,6 +47,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty] private bool _strictTimeLimit;
     [ObservableProperty] private string _sweepAllowList = "";
     partial void OnStrictTimeLimitChanged(bool value) => _ = SaveSettingsAsync();
+
+    [ObservableProperty] private bool _checkForUpdates = true;
+    partial void OnCheckForUpdatesChanged(bool value) => _ = SaveSettingsAsync();
+    [ObservableProperty] private string _updateStatus = "";
+    [ObservableProperty] private bool _hasUpdate;
+    [ObservableProperty] private bool _isCheckingForUpdates;
+    public event EventHandler? CheckForUpdatesRequested;
+    public event EventHandler? OpenUpdateRequested;
+    [RelayCommand] private void CheckForUpdatesNow() => CheckForUpdatesRequested?.Invoke(this, EventArgs.Empty);
+    [RelayCommand] private void OpenUpdate() => OpenUpdateRequested?.Invoke(this, EventArgs.Empty);
     partial void OnSweepAllowListChanged(string value) => _ = SaveSettingsAsync();
     private readonly IGameMetaService? _gameMetaService;
     private readonly IBackgroundAppSweeperService _backgroundAppSweeper;
@@ -554,6 +564,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             foreach (var dir in s.ExcludedDirectories) ExcludedDirectories.Add(dir);
 
             StrictTimeLimit=s.StrictTimeLimit;
+            CheckForUpdates = s.CheckForUpdates;
             SweepAllowList=s.SweepAllowList;
             EnableAutomaticScanning = s.EnableAutomaticScanning;
             EnableSteamScan = s.EnableSteamScan;
@@ -1477,6 +1488,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             ExcludedDirectories = ExcludedDirectories.ToList(),
             EnableAutomaticScanning = EnableAutomaticScanning,
             StrictTimeLimit=StrictTimeLimit,
+            CheckForUpdates = CheckForUpdates,
             SweepAllowList=SweepAllowList,
             AutoScanOnStartup = EnableAutomaticScanning,
             EnableSteamScan = EnableSteamScan,

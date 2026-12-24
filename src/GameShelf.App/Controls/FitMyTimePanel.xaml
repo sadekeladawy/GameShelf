@@ -336,7 +336,7 @@
                                                                    VerticalAlignment="Center" />
                                                         <TextBlock Grid.Column="1"
                                                                    Text="{Binding EstimatedDurationChip}"
-                                                                   FontFamily="{DynamicResource MonoFontFamily}"
+                                                                   FontFamily="{DynamicResource NumberFontFamily}"
                                                                    FontSize="11"
                                                                    Typography.NumeralAlignment="Tabular"
                                                                    Foreground="{DynamicResource TextMutedBrush}"

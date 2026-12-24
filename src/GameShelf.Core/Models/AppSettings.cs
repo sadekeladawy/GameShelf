@@ -58,6 +58,7 @@ public sealed class AppSettings
     public bool EnableFitMyTimeHomeChip { get; set; } = true;
     public bool UseOnlineGameInfo { get; set; } = true;
     public bool StrictTimeLimit { get; set; }
+    public bool CheckForUpdates { get; set; } = true;
     public string SweepAllowList { get; set; } = string.Empty;
     public int FitMyTimeDefaultSessionMinutes { get; set; } = 45;
 

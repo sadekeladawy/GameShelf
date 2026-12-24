@@ -1,5 +1,34 @@
 # Release notes
 
+## 2.6.0
+
+### Mods
+
+- Open a game and choose **Mods** to add a .zip or folder, then switch each mod on or off.
+- GameShelf backs up every original file and checks the copy before a mod replaces it. Turning the mod off puts the originals back.
+- An interrupted change can be undone after a restart. Files changed by a game update are left alone.
+- Two mods that change the same file cannot be on together. .7z and .rar archives must be extracted first.
+
+### PlayStation controllers
+
+- DualShock 4 and DualSense pads work over USB or Bluetooth without Steam Input. Couch Mode shows the matching button shapes.
+
+### Update notices
+
+- GameShelf asks GitHub once a day whether a newer version exists. It never downloads or installs anything by itself.
+- Turn this off or check by hand in **Settings → Storage & about**.
+
+### Design
+
+- Clearer artwork on Home and in game details, larger section headings and easier-to-read figures.
+- Pages fade out behind the dock instead of being cut off above it.
+- The date picker matches the dark theme, and text boxes are no longer too tall.
+- Couch Mode no longer shows an empty note box.
+
+### Still to verify
+
+- Physical PlayStation controllers have not been tested. Their input was checked with simulated reports.
+
 ## 2.5.0 Preview 1
 
 ### Finding a game

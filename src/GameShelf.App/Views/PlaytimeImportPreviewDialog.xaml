@@ -202,7 +202,7 @@
 
                                         <TextBlock Grid.Column="2"
                                                    Text="{Binding CurrentText}"
-                                                   FontFamily="{DynamicResource MonoFontFamily}"
+                                                   FontFamily="{DynamicResource NumberFontFamily}"
                                                    Typography.NumeralAlignment="Tabular"
                                                    FontSize="12"
                                                    Foreground="{DynamicResource TextSecondaryBrush}"
@@ -211,7 +211,7 @@
 
                                         <TextBlock Grid.Column="3"
                                                    Text="{Binding FoundText}"
-                                                   FontFamily="{DynamicResource MonoFontFamily}"
+                                                   FontFamily="{DynamicResource NumberFontFamily}"
                                                    Typography.NumeralAlignment="Tabular"
                                                    FontSize="12"
                                                    Foreground="{DynamicResource TextPrimaryBrush}"
@@ -220,7 +220,7 @@
 
                                         <TextBlock Grid.Column="4"
                                                    Text="{Binding ResultingText}"
-                                                   FontFamily="{DynamicResource MonoFontFamily}"
+                                                   FontFamily="{DynamicResource NumberFontFamily}"
                                                    Typography.NumeralAlignment="Tabular"
                                                    FontSize="12"
                                                    FontWeight="SemiBold"
