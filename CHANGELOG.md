@@ -1,5 +1,10 @@
 # Release notes
 
+## 2.6.1
+
+- New logo: two game cases on a shelf. It is drawn separately for small sizes, so it stays clear in the taskbar and tray.
+- The title bar shows the logo without its dark tile, which used to disappear against the window.
+
 ## 2.6.0
 
 ### Mods

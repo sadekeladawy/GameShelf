@@ -10,7 +10,7 @@ body:
     id: version
     attributes:
       label: GameShelf version and Windows version
-      placeholder: "2.6.0 on Windows 11"
+      placeholder: "2.6.1 on Windows 11"
     validations:
       required: true
   - type: dropdown

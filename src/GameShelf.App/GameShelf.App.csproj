@@ -11,10 +11,10 @@
     <RootNamespace>GameShelf.App</RootNamespace>
     <ApplicationIcon>Assets\GameShelf.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>2.6.0</Version>
-    <AssemblyVersion>2.6.0.0</AssemblyVersion>
-    <FileVersion>2.6.0.0</FileVersion>
-    <InformationalVersion>2.6.0</InformationalVersion>
+    <Version>2.6.1</Version>
+    <AssemblyVersion>2.6.1.0</AssemblyVersion>
+    <FileVersion>2.6.1.0</FileVersion>
+    <InformationalVersion>2.6.1</InformationalVersion>
     <Product>GameShelf</Product>
     <Company>GameShelf</Company>
     <Description>Modern lightweight Windows game library and launcher.</Description>

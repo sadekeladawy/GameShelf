@@ -691,12 +691,36 @@
 
                 <!-- Small App Icon + Quiet Title -->
                 <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0" IsHitTestVisible="False">
-                    <Image Source="pack://application:,,,/GameShelf;component/Assets/GameShelf.ico"
-                           Width="15"
-                           Height="15"
-                           RenderOptions.BitmapScalingMode="HighQuality"
-                           VerticalAlignment="Center"
-                           Opacity="0.92" />
+                    <!-- The logo without its dark tile, which would vanish against this bar (see Assets/GameShelf.svg) -->
+                    <Image Width="17"
+                           Height="16"
+                           VerticalAlignment="Center">
+                        <Image.Source>
+                            <DrawingImage>
+                                <DrawingImage.Drawing>
+                                    <DrawingGroup>
+                                        <GeometryDrawing Brush="#FFF4F6FA">
+                                            <GeometryDrawing.Geometry>
+                                                <GeometryGroup FillRule="Nonzero">
+                                                    <RectangleGeometry Rect="56,58,42,122" RadiusX="7" RadiusY="7" />
+                                                    <RectangleGeometry Rect="44,190,168,16" RadiusX="8" RadiusY="8" />
+                                                </GeometryGroup>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                        <GeometryDrawing Brush="#FF58A6FF">
+                                            <GeometryDrawing.Geometry>
+                                                <RectangleGeometry Rect="138,52,42,122" RadiusX="7" RadiusY="7">
+                                                    <RectangleGeometry.Transform>
+                                                        <RotateTransform Angle="-18" CenterX="180" CenterY="174" />
+                                                    </RectangleGeometry.Transform>
+                                                </RectangleGeometry>
+                                            </GeometryDrawing.Geometry>
+                                        </GeometryDrawing>
+                                    </DrawingGroup>
+                                </DrawingImage.Drawing>
+                            </DrawingImage>
+                        </Image.Source>
+                    </Image>
                     <TextBlock Text="GameShelf"
                                FontFamily="{DynamicResource AppFontFamily}"
                                FontSize="12"

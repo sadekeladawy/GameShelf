@@ -1,6 +1,6 @@
 ; GameShelf Windows Installer Script (Inno Setup 6)
 #define MyAppName "GameShelf"
-#define MyAppVersion "2.6.0"
+#define MyAppVersion "2.6.1"
 #define MyAppPublisher "GameShelf"
 #define MyAppExeName "GameShelf.exe"
 #ifndef PublishDir

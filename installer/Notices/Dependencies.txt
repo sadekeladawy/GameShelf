@@ -1,4 +1,4 @@
-GameShelf 2.6.0 for Windows x64
+GameShelf 2.6.1 for Windows x64
 
 The .NET and WPF runtime and the Microsoft .NET packages include Microsoft.Data.Sqlite.Core, System.Drawing.Common, System.Security.Cryptography.ProtectedData and Microsoft.Extensions.DependencyInjection. See the included .NET license and third-party notices. The package versions are recorded in GameShelf.deps.json.
 

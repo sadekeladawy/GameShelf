@@ -1,5 +1,11 @@
 # Windows verification
 
+## 2.6.1
+
+All 176 tests ran on Windows 11 with the 2.6.1 source, and 175 passed the first time. The focus test described under 2.6.0 failed because another window held the focus. It passed when its group was run again.
+
+Only the logo changed, so the 2.6.0 notes below still apply.
+
 ## 2.6.0
 
 All 173 tests ran on Windows 11 with the 2.6.0 source, and 172 passed the first time. The other one checks that a launched game keeps keyboard focus. It passed when its group was run again, as it did for 2.5.0.

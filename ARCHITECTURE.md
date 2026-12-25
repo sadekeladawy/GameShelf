@@ -1,4 +1,4 @@
-# GameShelf 2.6.0 architecture
+# GameShelf 2.6.1 architecture
 
 ## UI and orchestration
 
